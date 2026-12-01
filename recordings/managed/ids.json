@@ -1,0 +1,13 @@
+{
+  "environment": "env_01Q2pJ9Bv3heruQaggFDZWUe",
+  "rulebook_store": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+  "inbox_store": "memstore_015htepfUhjBrhCvyF6Abqdb",
+  "agent": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+  "deployment": "depl_01N8SzcPk6jGm3tQN157Kq7e",
+  "run_A": "drun_01N8SzcPoUsmMA7wVJP1AMQ7",
+  "session_A": "sesn_01PcPokSkGbHfMZ7sHBWbxyz",
+  "correction_done": true,
+  "run_B": "drun_01RTppg1hXe4QvGL1o9p52Aw",
+  "session_B": "sesn_01EUQ8PoZC5iC5F9rHNfnGC4",
+  "session_probe": "sesn_01QyBDdLCDK8YkUK21SfS3Cd"
+}

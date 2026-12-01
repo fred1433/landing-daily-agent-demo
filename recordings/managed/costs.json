@@ -1,0 +1,104 @@
+{
+  "sessions": [
+    {
+      "session": "session_A",
+      "id": "sesn_01PcPokSkGbHfMZ7sHBWbxyz",
+      "list_cost_cents": 0,
+      "currency": "USD",
+      "usage": {
+        "active_seconds": 13.232,
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 10242
+        },
+        "cache_read_input_tokens": 19771,
+        "input_tokens": 8,
+        "list_cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "output_tokens": 1490,
+        "server_tool_use": {
+          "web_fetch_requests": 0,
+          "web_search_requests": 0
+        }
+      },
+      "budget": {
+        "max_list_cost": {
+          "amount": "1",
+          "currency": "USD"
+        },
+        "type": "limit"
+      },
+      "computed_list_cost_usd": 0.002518
+    },
+    {
+      "session": "session_B",
+      "id": "sesn_01EUQ8PoZC5iC5F9rHNfnGC4",
+      "list_cost_cents": 0,
+      "currency": "USD",
+      "usage": {
+        "active_seconds": 8.187,
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 4552
+        },
+        "cache_read_input_tokens": 25878,
+        "input_tokens": 8,
+        "list_cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "output_tokens": 1101,
+        "server_tool_use": {
+          "web_fetch_requests": 0,
+          "web_search_requests": 0
+        }
+      },
+      "budget": {
+        "max_list_cost": {
+          "amount": "1",
+          "currency": "USD"
+        },
+        "type": "limit"
+      },
+      "computed_list_cost_usd": 0.001561
+    },
+    {
+      "session": "session_probe",
+      "id": "sesn_01QyBDdLCDK8YkUK21SfS3Cd",
+      "list_cost_cents": 0,
+      "currency": "USD",
+      "usage": {
+        "active_seconds": 3.688,
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 3577
+        },
+        "cache_read_input_tokens": 15070,
+        "input_tokens": 6,
+        "list_cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "output_tokens": 461,
+        "server_tool_use": {
+          "web_fetch_requests": 0,
+          "web_search_requests": 0
+        }
+      },
+      "budget": {
+        "max_list_cost": {
+          "amount": "1",
+          "currency": "USD"
+        },
+        "type": "limit"
+      },
+      "computed_list_cost_usd": 0.000911
+    }
+  ],
+  "total_list_cost_cents": 0,
+  "note": "list_cost as reported by the API (public list prices, rounded to the cent)",
+  "computed_total_usd": 0.00499,
+  "computed_from": "token counts and active_seconds in each session's usage, at claude-haiku-5-5 list prices: $0.10/MTok input, x1.25 for 5-minute cache writes, x0.1 for cache reads, $0.50/MTok output, plus $0.08 per hour of session running time"
+}

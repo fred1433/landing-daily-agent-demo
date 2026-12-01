@@ -103,7 +103,7 @@ class MemoryStore:
             return []
         out = []
         for f in sorted(start.rglob("*")):
-            if f.is_file():
+            if f.is_file() and not f.name.startswith("."):
                 rel = "/" + f.relative_to(self.mem_dir).as_posix()
                 out.append(self.get(rel))
         return out
@@ -119,12 +119,26 @@ class MemoryStore:
         f = self._file(path)
         f.parent.mkdir(parents=True, exist_ok=True)
         with self._lock():
-            try:
-                fd = os.open(f, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
-            except FileExistsError:
+            if f.exists():
                 raise Conflict(f"{path} already exists")
-            with os.fdopen(fd, "w", encoding="utf-8") as fh:
-                fh.write(content)
+            # Write the whole content to a temporary file first, then link it into place.
+            # A failed write (disk full, I/O error) leaves nothing at `path`, so a retry
+            # starts clean instead of finding an empty file that looks like an active rule.
+            tmp = f.with_name(f".{f.name}.{os.getpid()}.tmp")
+            try:
+                with open(tmp, "x", encoding="utf-8") as fh:
+                    fh.write(content)
+                    fh.flush()
+                    os.fsync(fh.fileno())
+                try:
+                    os.link(tmp, f)
+                except FileExistsError:
+                    raise Conflict(f"{path} already exists")
+            finally:
+                try:
+                    os.unlink(tmp)
+                except FileNotFoundError:
+                    pass
             self._version("created", path, content, actor)
         return self.get(path)
 
@@ -134,9 +148,14 @@ class MemoryStore:
             current = self.get(path)
             if precondition_sha256 is not None and current["content_sha256"] != precondition_sha256:
                 raise Conflict(f"{path} changed since it was read")
-            tmp = self._file(path).with_suffix(".tmp")
-            tmp.write_text(content, encoding="utf-8")
-            os.replace(tmp, self._file(path))
+            f = self._file(path)
+            tmp = f.with_name(f".{f.name}.{os.getpid()}.tmp")
+            try:
+                tmp.write_text(content, encoding="utf-8")
+                os.replace(tmp, f)
+            finally:
+                if tmp.exists():
+                    tmp.unlink()
             self._version("modified", path, content, actor)
         return self.get(path)
 

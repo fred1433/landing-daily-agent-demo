@@ -5,3 +5,6 @@ __pycache__/
 .wrangler/
 node_modules/
 .DS_Store
+.docs_cache/
+.captures_fix/
+.tmp_haiku/

@@ -1,0 +1,58 @@
+{
+  "id": "depl_01N8SzcPk6jGm3tQN157Kq7e",
+  "agent": {
+    "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "created_at": "2026-12-01T13:52:35.408380Z",
+  "description": null,
+  "environment_id": "env_01Q2pJ9Bv3heruQaggFDZWUe",
+  "initial_events": [
+    {
+      "content": [
+        {
+          "text": "Brand id: ostra-linen\nBrand: Ostra Linen (Made-up Belgian brand selling mid-priced linen bedding and table linen online. Most of its yearly revenue comes in November and December.)\nPeriod: Last 7 days (fictional data)\n\nContext:\n- December gifting peak has started.\n- A sitewide 20% Black Friday code ended four days ago; while it ran, the abandoned checkout flow converted at its best rate of the year.\n- Last December, a 15% code added to the abandoned checkout flow brought its placed-order rate back within two days.\n- Overstock: duvet covers in a discontinued colour, about six weeks of stock.\n- On-site searches for 'discount code' doubled since the code ended.\n\nMetrics (id | label | this week | previous week | target):\n- mer | MER (revenue / total ad spend) | 3.4x | 4.3x | 4x\n- cac | Blended CAC | EUR 46 | EUR 35 | EUR 38\n- abandoned_checkout_rpr | Abandoned checkout flow, revenue per recipient | EUR 1.9 | EUR 2.7 | -\n- abandoned_checkout_conv | Abandoned checkout flow, placed-order rate | 3.1% | 4.6% | -\n- welcome_rpr | Welcome flow, revenue per recipient | EUR 2.4 | EUR 2.5 | -\n- post_purchase_rpr | Post-purchase flow, revenue per recipient | EUR 0.8 | EUR 0.8 | -\n\nRead the rulebook for brand id ostra-linen as your instructions say, then write today's briefing as the JSON object described in your instructions.",
+          "type": "text"
+        }
+      ],
+      "type": "user.message"
+    }
+  ],
+  "metadata": {},
+  "name": "Ostra Linen morning briefing (demo)",
+  "paused_reason": null,
+  "resources": [
+    {
+      "memory_store_id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+      "type": "memory_store",
+      "access": "read_only",
+      "instructions": "Agency rulebook. One file per rule under <brand>/<agent>/. Read it before writing the briefing. Read-only for you."
+    }
+  ],
+  "schedule": {
+    "expression": "30 7 * * 1-5",
+    "timezone": "Europe/Brussels",
+    "type": "cron",
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-02T06:30:00Z",
+      "2026-12-03T06:30:00Z",
+      "2026-12-04T06:30:00Z",
+      "2026-12-07T06:30:00Z",
+      "2026-12-08T06:30:00Z"
+    ]
+  },
+  "status": "active",
+  "type": "deployment",
+  "updated_at": "2026-12-01T13:52:35.408380Z",
+  "vault_ids": [],
+  "budget": {
+    "max_list_cost": {
+      "amount": "1",
+      "currency": "USD"
+    },
+    "type": "limit"
+  }
+}

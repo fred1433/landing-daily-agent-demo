@@ -1,0 +1,10 @@
+{
+  "id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+  "archived_at": null,
+  "created_at": "2026-12-01T13:52:33.659477Z",
+  "description": "The agency's rules for its daily agents, one file per rule under <brand>/<agent>/. Written only by the rulebook connector.",
+  "metadata": {},
+  "name": "Rulebook",
+  "type": "memory_store",
+  "updated_at": "2026-12-01T13:52:33.659477Z"
+}

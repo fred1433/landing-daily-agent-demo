@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Daily agent, corrected in plain words</title>
-<meta name="description" content="A morning briefing agent for a made-up linen brand: Run 1, one correction in Dutch, Run 2 and Run 3 that follow it. Recorded Claude Code runs, fictional data.">
+<title>Morning briefing, corrected</title>
+<meta name="description" content="A morning briefing agent on Managed Agents for a made-up linen brand: Run A, one correction typed in Dutch, Run B on the same numbers. Real Managed Agents runs, fictional data.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,147 +14,133 @@
 <style>
 :root{
   --desk:#E3E7E9;
-  --desk-2:#D6DCDF;
   --paper:#FFFFFF;
   --ink:#1F2328;
-  --ink-2:#59616A;
+  --ink-2:#4B535C;
   --line:#C9D0D4;
+  --line-soft:#E6EAEC;
   --pen:#2338A8;
   --hl:#EDF25A;
-  --ok:#2F6B4F;
-  --shadow:0 1px 0 #C3CACE, 0 18px 30px -24px rgba(31,35,40,.45);
+  --code-bg:#F3F5F6;
+  --shadow:0 1px 0 #C3CACE, 0 22px 34px -26px rgba(31,35,40,.5);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --desk:#E3E7E9; --paper:#FFFFFF; --ink:#1F2328; }
+  :root:not([data-theme="light"]){ --desk:#E3E7E9; --paper:#FFFFFF; --ink:#1F2328; --ink-2:#4B535C; }
 }
-:root[data-theme="dark"]{ --desk:#E3E7E9; --paper:#FFFFFF; --ink:#1F2328; }
+:root[data-theme="dark"]{ --desk:#E3E7E9; --paper:#FFFFFF; --ink:#1F2328; --ink-2:#4B535C; }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--desk);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:hidden}
 a{color:var(--pen);text-underline-offset:3px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.8em;word-break:break-word}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0 0;font-size:14px;color:var(--ink-2)}
-.top b{color:var(--ink);font-weight:700;letter-spacing:-.01em}
-.top span:first-child{white-space:nowrap}
+.top b{color:var(--ink);font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 
 /* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:end;padding:52px 0 30px}
-h1{font-size:clamp(38px,5.2vw,74px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0;max-width:15ch}
-.hero-side{font-size:16px;color:var(--ink-2);max-width:46ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:end;padding:44px 0 34px}
+h1{font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-.035em;font-weight:800;margin:0;max-width:17ch}
+.hero-side{font-size:16px;color:var(--ink-2);max-width:48ch}
 .hero-side p{margin:0 0 10px}
 .band{display:inline-block;margin:0 0 14px;padding:5px 10px;border:1.5px solid var(--ink);font-weight:600;color:var(--ink);font-size:14px;background:var(--paper)}
 
-/* ---------- the desk ---------- */
-.desk{display:grid;grid-template-columns:270px 300px minmax(0,1fr);gap:34px;align-items:start;padding:8px 0 0}
-.sheet{background:var(--paper);box-shadow:var(--shadow);padding:22px 24px 24px;position:relative}
-.sheet h2,.sheet h3{margin:0}
-.sheet-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
-.sheet-head .run{font-weight:800;font-size:22px;letter-spacing:-.02em}
-.sheet-head .when{font-size:13px;color:var(--ink-2);text-align:right}
-.run1 .sheet-head{display:block}
-.run1 .sheet-head .when{display:block;text-align:left;margin-top:2px}
-.who{font-size:13px;color:var(--ink-2);margin:-6px 0 14px}
-.lbl{font-size:13px;color:var(--ink-2);font-style:italic;margin:16px 0 4px}
-.lbl:first-child{margin-top:0}
-.kind{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--line);padding:1px 7px;margin-left:6px;font-style:normal;color:var(--ink)}
-.rec{font-size:18px;line-height:1.45;font-weight:500;margin:0}
-.why{margin:0;color:var(--ink);font-size:16px}
-.summary{margin:0;font-size:16px}
-.rulesline{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink-2)}
-.rulesline b{color:var(--ink);font-weight:600}
-
-/* run 1 compact */
-.run1 .rec{font-size:16px;position:relative;display:inline}
-.strike{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2.5px}
-.run1 .why{font-size:14px;color:var(--ink-2);margin-top:8px}
-
-/* the note */
-.note{padding:6px 0 0;position:relative}
-.note .hand{font-family:"Caveat",cursive;font-weight:600;color:var(--pen);font-size:38px;line-height:1.08;margin:0}
-.note .hand mark{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px}
-.note .trans{font-size:15px;color:var(--ink-2);margin:16px 0 0;max-width:34ch}
-.note .saved{margin:18px 0 0;font-size:15px;background:var(--paper);padding:12px 14px;box-shadow:var(--shadow)}
-.note .saved b{display:block;font-weight:600;font-size:13px;color:var(--ink-2);margin-bottom:3px}
-.note .how{font-size:13px;color:var(--ink-2);margin:12px 0 0}
-.pen-arrow{display:block;width:100%;height:46px;margin:10px 0 0}
-
-/* run 2: the main sheet */
-.run2{padding:28px 34px 30px}
-.run2 .sheet-head .run{font-size:28px}
-.metrics{width:100%;border-collapse:collapse;font-size:14px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
-.metrics th{font-weight:500;color:var(--ink-2);text-align:right;padding:0 0 4px 10px;font-size:12.5px}
+/* ---------- the desk: one sheet + its margin ---------- */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0;align-items:start;position:relative}
+.sheet{background:var(--paper);box-shadow:var(--shadow);padding:30px 40px 34px;position:relative}
+.sheet-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
+.sheet-head h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.sheet-head h2 small{display:block;font-size:13px;font-weight:400;color:var(--ink-2);letter-spacing:0;margin-top:2px}
+.sheet-head .meta{font-size:13px;color:var(--ink-2);text-align:right}
+.rec-title{font-size:13px;color:var(--ink-2);font-style:italic;margin:0 0 10px}
+.line-a,.line-b{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline}
+.who{font-size:13px;color:var(--ink-2);line-height:1.3}
+.who b{display:block;color:var(--ink);font-size:15px;font-weight:700}
+.who .kind{display:table;margin-top:5px}
+.kind{display:inline-block;font-size:12.5px;font-weight:600;border:1px solid var(--line);padding:0 7px;margin-top:4px;color:var(--ink);font-style:normal;white-space:nowrap}
+.old{margin:0;font-size:17px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.old s{text-decoration-color:var(--pen);text-decoration-thickness:2.5px}
+.line-b{margin-top:22px}
+.new{margin:0;font-size:25px;line-height:1.38;font-weight:500;letter-spacing:-.01em;max-width:34ch}
+.new .hlt{background-image:linear-gradient(var(--hl),var(--hl));background-repeat:no-repeat;background-size:100% 60%;background-position:0 80%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.cited{margin:18px 0 0 166px;font-size:14px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:12px;max-width:62ch}
+.cited b{color:var(--ink);font-weight:600}
+.numbers{margin:26px 0 0 166px;border-top:1px solid var(--ink);padding-top:12px}
+.numbers p{font-size:13px;color:var(--ink-2);margin:0 0 4px}
+table.metrics{width:100%;border-collapse:collapse;font-size:14.5px}
+.metrics th{font-weight:500;color:var(--ink-2);text-align:right;padding:0 0 4px 12px;font-size:12.5px}
 .metrics th:first-child{text-align:left;padding-left:0}
-.metrics td{padding:5px 0 5px 10px;text-align:right;border-top:1px solid #E6EAEC;white-space:nowrap}
-.metrics td:first-child{text-align:left;padding-left:0;white-space:normal;color:var(--ink)}
-.metrics tr.flag td:first-child::before{content:"";display:inline-block;width:7px;height:7px;border:1.5px solid var(--pen);border-radius:50%;margin:0 7px 1px 0}
-.metrics tr:not(.flag) td:first-child{padding-left:15px}
-.src{font-size:12.5px;color:var(--ink-2);margin:0 0 4px}
-.run2 .rec{font-size:21px;line-height:1.45;max-width:46ch}
-.run2 .why{max-width:62ch}
-.run2 .rec .hlt{background-image:linear-gradient(var(--hl),var(--hl));background-repeat:no-repeat;background-size:100% 62%;background-position:0 78%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
-.cols{display:block}
-.numbers{margin-top:22px;padding-top:14px;border-top:1px solid var(--ink)}
+.metrics td{padding:6px 0 6px 12px;text-align:right;border-top:1px solid var(--line-soft);white-space:nowrap}
+.metrics td:first-child{text-align:left;padding-left:0;white-space:normal}
 
-/* run 3 band */
-.run3{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;margin-top:6px}
-.run3 .sheet{padding:20px 26px}
-.run3 .rec{font-size:17px}
-.note2 .hand{font-family:"Caveat",cursive;font-weight:600;color:var(--pen);font-size:28px;line-height:1.1;margin:0 0 10px}
-.note2 p{margin:0 0 8px;font-size:15px}
-.note2 .outcome{font-size:15px;border-left:2px solid var(--ink);padding-left:12px;margin-top:12px}
+/* margin note */
+.margin{padding:6px 0 0 34px;position:relative}
+.margin .lbl{font-size:13px;color:var(--ink-2);font-style:italic;margin:0 0 6px}
+.hand{font-family:"Caveat",cursive;font-weight:600;color:var(--pen);font-size:34px;line-height:1.06;margin:0}
+.hand mark{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px}
+.trans{font-size:14.5px;color:var(--ink-2);margin:14px 0 0}
+.via{font-size:13.5px;color:var(--ink-2);margin:12px 0 0;border-left:2px solid var(--pen);padding-left:10px}
+.pen-arrow{position:absolute;left:-181px;top:147px;width:170px;height:96px;pointer-events:none}
 
-/* controls */
-.controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:30px 0 0}
+/* ---------- ledger ---------- */
+.ledger{margin:34px 0 0;background:var(--paper);box-shadow:var(--shadow);padding:26px 40px 28px}
+.ledger h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.ledger .sub{margin:4px 0 16px;font-size:14px;color:var(--ink-2)}
+table.log{width:100%;border-collapse:collapse;font-size:15px}
+.log th{text-align:left;font-weight:500;font-size:12.5px;color:var(--ink-2);padding:0 14px 6px 0;border-bottom:1.5px solid var(--ink)}
+.log td{vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line-soft)}
+.log td.t{white-space:nowrap;font-weight:600;width:64px}
+.log td.c{white-space:nowrap;text-align:right;width:96px}
+.log th:last-child{text-align:right;padding-right:0}
+.log td:last-child{padding-right:0}
+.log td.r{width:270px;color:var(--ink-2);font-size:13px}
+.log .err{display:block;margin-top:5px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;background:var(--code-bg);padding:6px 8px;border-left:2px solid var(--ink)}
+.log tfoot td{border-bottom:0;padding-top:14px;font-weight:600}
+
+/* controls + details */
+.controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:26px 0 0}
 button.replay{font:inherit;font-weight:600;font-size:16px;background:var(--ink);color:#fff;border:0;padding:11px 18px;cursor:pointer}
 button.replay[aria-busy="true"]{background:var(--ink-2)}
 .controls .fine{font-size:14px;color:var(--ink-2)}
-
-details.saved-box{margin:22px 0 0;background:var(--paper);box-shadow:var(--shadow)}
-details.saved-box>summary{cursor:pointer;padding:16px 22px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.saved-box{margin:20px 0 0;background:var(--paper);box-shadow:var(--shadow)}
+details.saved-box>summary{cursor:pointer;padding:16px 24px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 details.saved-box>summary::-webkit-details-marker{display:none}
-details.saved-box>summary .plus{font-weight:500;color:var(--ink-2);font-size:15px}
+details.saved-box>summary .plus{font-weight:500;color:var(--ink-2);font-size:15px;white-space:nowrap}
 details.saved-box[open]>summary .plus .o{display:none}
 details.saved-box:not([open])>summary .plus .c{display:none}
-.saved-inner{padding:0 22px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.saved-inner h4{margin:0 0 6px;font-size:14px;font-weight:600}
+.saved-inner{padding:0 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.saved-inner h3{margin:16px 0 6px;font-size:14.5px;font-weight:700}
+.saved-inner h3:first-child{margin-top:0}
 .saved-inner p{margin:0 0 8px;font-size:14px;color:var(--ink-2)}
-pre.file{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;line-height:1.55;background:#F3F5F6;border:1px solid #E1E6E8;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap;word-break:break-word}
+pre.file{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;line-height:1.55;background:var(--code-bg);border:1px solid #E1E6E8;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap;word-break:break-word}
 pre.file .add{display:block;background:#E5F1EA;color:#1D4D36}
 .calls{list-style:none;margin:0;padding:0;font-size:14px}
-.calls li{padding:8px 0;border-top:1px solid #E6EAEC}
-.calls code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;word-break:break-word}
-.reply{font-size:14px;background:#F3F5F6;padding:10px 12px;margin:6px 0 0;white-space:pre-wrap}
+.calls li{padding:8px 0;border-top:1px solid var(--line-soft);color:var(--ink-2)}
+.reply{font-size:14px;background:var(--code-bg);padding:10px 12px;margin:6px 0 0;white-space:pre-wrap;color:var(--ink)}
+.hand.small{font-size:26px}
+.inline-note,.mobile-only{display:none}
 
 /* honesty strip */
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:34px 0 0;padding:22px 0 0;border-top:1.5px solid var(--ink);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:36px 0 0;padding:22px 0 0;border-top:1.5px solid var(--ink);font-size:15px}
 .facts h3{font-size:15px;margin:0 0 6px;font-weight:700}
 .facts p{margin:0;color:var(--ink-2)}
 
 /* ---------- section 2 ---------- */
 .setup{background:var(--paper);margin-top:84px;padding:72px 0 80px}
 .setup h2{font-size:clamp(32px,3.6vw,50px);letter-spacing:-.03em;line-height:1.02;margin:0 0 14px;font-weight:800;max-width:16ch}
-.setup .lead{font-size:18px;color:var(--ink-2);max-width:60ch;margin:0 0 40px}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative;margin:0 0 18px}
-.node{border:1.5px solid var(--ink);padding:16px 18px;background:var(--paper);position:relative}
-.node h3{margin:0 0 4px;font-size:17px;font-weight:700}
-.node p{margin:0;font-size:14.5px;color:var(--ink-2)}
-.node code,.setup code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
-.link{display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);text-align:center;padding:6px}
-.flowgrid{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr) 120px minmax(0,1fr);grid-template-rows:auto 70px auto;align-items:stretch}
-.flowgrid .arrow{position:relative;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);text-align:center;padding:0 8px}
-.flowgrid .arrow::before{content:"";position:absolute;left:6px;right:10px;top:50%;border-top:1.5px solid var(--ink)}
-.flowgrid .arrow::after{content:"";position:absolute;right:6px;top:calc(50% - 5px);border-left:8px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent}
-.flowgrid .arrow.left::after{right:auto;left:6px;border-left:0;border-right:8px solid var(--ink)}
-.flowgrid .arrow span{position:relative;background:var(--paper);padding:0 6px;margin-top:-26px}
-.flowgrid .vert{display:flex;justify-content:center;position:relative;font-size:13px;color:var(--ink-2)}
-.flowgrid .vert::before{content:"";position:absolute;top:6px;bottom:10px;left:50%;border-left:1.5px solid var(--ink)}
-.flowgrid .vert::after{content:"";position:absolute;bottom:4px;left:calc(50% - 5px);border-top:8px solid var(--ink);border-left:5px solid transparent;border-right:5px solid transparent}
-.flowgrid .vert span{position:relative;background:var(--paper);padding:2px 6px;align-self:center;margin-left:120px}
+.setup .lead{font-size:18px;color:var(--ink-2);max-width:62ch;margin:0 0 40px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 64px minmax(0,1fr) 64px minmax(0,1fr);align-items:stretch}
+.node{border:1.5px solid var(--ink);padding:16px 16px 18px;background:var(--paper)}
+.node h3{margin:0 0 6px;font-size:16.5px;font-weight:700;line-height:1.25}
+.node p{margin:0;font-size:14px;color:var(--ink-2)}
 .node.store{background:#FAFBD9}
-.node.inbox{border-style:dashed}
-.b-note{font-size:14px;color:var(--ink-2);margin:16px 0 0;max-width:80ch}
+.arr{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;color:var(--ink-2);text-align:center;line-height:1.2}
+.arr i{display:block;width:100%;height:0;border-top:1.5px solid var(--ink);position:relative;margin:6px 0}
+.arr i::after{content:"";position:absolute;right:-1px;top:-5.5px;border-left:8px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.backline{grid-column:3 / 8;height:30px;border:1.5px dashed var(--ink);border-top:0;margin:0 calc(50% / 4) 0 calc(50% / 4);position:relative}
+.backline::before{content:"";position:absolute;left:-6px;top:-2px;border-bottom:8px solid var(--ink);border-left:5px solid transparent;border-right:5px solid transparent}
+.backlabel{grid-column:3 / 8;font-size:13.5px;color:var(--ink-2);text-align:center;margin-top:6px}
 
 .two{margin:56px 0 0}
 .two h3,.plan h3,.ask h3{font-size:22px;letter-spacing:-.015em;margin:0 0 14px}
@@ -162,20 +148,17 @@ table.paths{width:100%;border-collapse:collapse;font-size:15.5px}
 table.paths th{text-align:left;font-weight:600;font-size:14px;color:var(--ink-2);padding:0 18px 8px 0;border-bottom:1.5px solid var(--ink)}
 table.paths td{vertical-align:top;padding:14px 18px 14px 0;border-bottom:1px solid var(--line)}
 table.paths td:first-child{font-weight:700;width:22%}
-table.paths .rec-row td{background:#FAFBD9}
-table.paths .rec-row td:first-child{padding-left:10px}
 table.paths small{display:block;color:var(--ink-2);font-size:13px;margin-top:6px}
 
 .cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;margin:56px 0 0}
 .ask ul{margin:0;padding:0 0 0 18px}
 .ask li{margin:0 0 10px}
 .plan ol{list-style:none;margin:0;padding:0;counter-reset:s}
-.plan li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);counter-increment:s}
+.plan li::before{content:counter(s);font-weight:800;font-size:20px;line-height:1.2}
 .plan li:last-child{border-bottom:1px solid var(--line)}
-.plan .s{font-weight:700}
-.plan .s small{display:block;font-weight:400;color:var(--ink-2);font-size:13px}
 .plan p{margin:0}
-.plan .done{color:var(--ink-2);font-size:14px;margin-top:4px}
+.plan .done{color:var(--ink-2);font-size:14.5px;margin-top:4px}
 
 .sources{margin:56px 0 0;font-size:14px;color:var(--ink-2)}
 .sources h3{font-size:15px;color:var(--ink);margin:0 0 8px}
@@ -189,61 +172,68 @@ footer p{margin:0}
 
 /* ---------- replay ---------- */
 @keyframes draw{from{text-decoration-color:transparent}to{text-decoration-color:var(--pen)}}
-@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes sweep{from{background-size:0% 62%}to{background-size:100% 62%}}
-@keyframes dim{from{opacity:.25}to{opacity:1}}
-.replaying .run1 .strike{animation:draw .6s ease-out .3s both}
-.replaying .note .hand{animation:write 1.6s steps(28,end) .9s both}
-.replaying .note .trans,.replaying .note .saved{animation:dim .5s ease-out 2.5s both}
-.replaying .run2{animation:dim .4s ease-out 2.9s both}
-.replaying .run2 .rec .hlt{animation:sweep .9s ease-in-out 3.3s both}
-.replaying .run3{animation:dim .4s ease-out 4.2s both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes sweep{from{background-size:0% 60%}to{background-size:100% 60%}}
+.replaying .old s{animation:draw .6s ease-out .3s both}
+.replaying .margin .hand,.replaying .margin .trans,.replaying .margin .via,.replaying .pen-arrow{animation:fadein .7s ease-out 1.1s both}
+.replaying .new .hlt{animation:sweep 1s ease-in-out 2.1s both}
+.replaying .cited{animation:fadein .5s ease-out 3.1s both}
 @media (prefers-reduced-motion: reduce){
   .replaying *{animation-duration:.01s !important;animation-delay:0s !important}
 }
 
 /* ---------- responsive ---------- */
-@media (max-width:1180px){
-  .desk{grid-template-columns:260px minmax(0,1fr)}
-  .desk .run2{grid-column:1 / -1}
-  .run3{grid-template-columns:1fr}
+@media (max-width:1100px){
+  .desk{grid-template-columns:1fr}
+  .margin{padding:26px 0 0 0;max-width:640px}
+  .pen-arrow{display:none}
+  .inline-note{display:block;font-size:25px;margin:14px 0 2px;padding-left:10px;border-left:2px solid var(--pen)}
+  .margin .hand,.margin .lbl{display:none}
+  .flow{grid-template-columns:1fr;max-width:560px}
+  .arr{min-height:56px;flex-direction:row;justify-content:flex-start;gap:12px;padding-left:calc(50% - 1px);text-align:left}
+  .arr span{order:2}
+  .arr i{width:0;height:40px;border-top:0;border-left:1.5px solid var(--ink);margin:0}
+  .arr i::after{right:auto;top:auto;bottom:-1px;left:-5.5px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+  .backline,.backlabel{grid-column:1}
+  .backline{display:none}
+  .backlabel{text-align:left;border:1.5px dashed var(--ink);padding:12px 14px;margin-top:14px}
 }
 @media (max-width:860px){
   .wrap{padding:0 16px}
-  .hero{grid-template-columns:1fr;gap:22px;padding:34px 0 22px}
-  .desk{grid-template-columns:1fr;gap:26px}
-  .note .hand{font-size:34px}
-  .sheet-head{display:block}
-  .sheet-head .when{display:block;text-align:left;margin-top:4px}
-  .run2{padding:22px 18px}
-  .run2 .rec{font-size:19px}
-  .sheet{padding:18px 18px 20px}
-  .cols{grid-template-columns:1fr;gap:6px}
-  .metrics{font-size:13px}
+  .top{font-size:13px}
+  .hero{grid-template-columns:1fr;gap:18px;padding:28px 0 22px}
+  h1{font-size:36px}
+  .hero-side p:not(.band){display:none}
+  .mobile-only{display:block}
+  .sheet{padding:18px 18px 22px}
+  .sheet-head{display:block;margin-bottom:16px}
+  .sheet-head h2{font-size:20px}
+  .sheet-head .meta{text-align:left;margin-top:4px}
+  .line-a,.line-b{grid-template-columns:1fr;gap:4px}
+  .who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .who b{display:inline}
+  .who .kind{display:inline-block;margin-top:0}
+  .band{font-size:13px}
+  .old{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .new{font-size:21px}
+  .cited,.numbers{margin-left:0}
   .metrics th:nth-child(4),.metrics td:nth-child(4){display:none}
+  .hand{font-size:30px}
+  .ledger{padding:20px 16px 22px}
+  table.log thead{display:none}
+  table.log,table.log tbody,table.log tfoot,table.log tr,table.log td{display:block;width:auto !important}
+  table.log tr{border-bottom:1px solid var(--line-soft);padding:10px 0}
+  table.log td{border:0;padding:2px 0;text-align:left !important}
+  .log td.money::before{content:"List cost: ";color:var(--ink-2);font-weight:400}
   .saved-inner{grid-template-columns:1fr;padding:0 16px 18px}
   details.saved-box>summary{padding:14px 16px}
   .facts{grid-template-columns:1fr;gap:18px}
   .setup{margin-top:56px;padding:48px 0 56px}
-  .flowgrid{grid-template-columns:1fr;grid-template-rows:none}
-  .flowgrid .arrow{min-height:54px}
-  .flowgrid .arrow::before{left:50%;right:auto;top:6px;bottom:10px;border-top:0;border-left:1.5px solid var(--ink)}
-  .flowgrid .arrow::after,.flowgrid .arrow.left::after{left:calc(50% - 5px);right:auto;top:auto;bottom:4px;border-top:8px solid var(--ink);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}
-  .flowgrid .arrow span{margin:0;margin-left:150px;background:var(--paper)}
-  .flowgrid .arrow.up::after{bottom:auto;top:4px;border-top:0;border-bottom:8px solid var(--ink)}
-  .flowgrid .vert{min-height:54px}
-  .flowgrid .v-scope{display:none}
-  .flowgrid .inbox{order:9;margin-top:18px}
-  .flowgrid .vert span{margin-left:150px}
-  .flowgrid > *{grid-column:auto !important;grid-row:auto !important}
   table.paths thead{display:none}
   table.paths,table.paths tbody,table.paths tr,table.paths td{display:block;width:100% !important}
   table.paths tr{border-bottom:1px solid var(--line);padding:10px 0}
   table.paths td{border:0;padding:4px 0}
-  table.paths .rec-row td:first-child{padding-left:0}
-  table.paths .rec-row{background:#FAFBD9;padding:10px}
   .cols2{grid-template-columns:1fr;gap:40px;margin-top:44px}
-  .plan li{grid-template-columns:1fr;gap:4px}
 }
 </style>
 </head>
@@ -252,66 +242,57 @@ footer p{margin:0}
   <div class="top"><span><b>The AI Pipe</b></span><span>Prepared for Anthony Bafort, Landing Partners</span></div>
 
   <header class="hero">
-    <h1>Your team corrects the agent in plain words. The next run follows.</h1>
+    <h1>One correction, typed in Dutch. The next run followed it.</h1>
     <div class="hero-side">
-      <p class="band">Recorded Claude Code runs · Fictional brand and data</p>
-      <p>A daily briefing agent for Ostra Linen, a made-up Belgian linen brand. Run 1 recommended a discount code. One note, typed in Dutch, was saved as a rule. Runs 2 and 3, each a fresh session, were given that rule and followed it.</p>
-      <p>Here “learning” means one thing: a saved preference is given to later runs. Examples, not a reliability measure.</p>
+      <p class="band">Real Managed Agents runs, fictional brand and data</p>
+      <p>A morning briefing agent for Ostra Linen, a made-up Belgian linen brand, deployed on Managed Agents with a weekday 07:30 Brussels schedule. Run A recommended a discount code. One note was saved to the agent's rulebook. Run B, a fresh session on the same numbers, read the rule and changed its recommendation.</p>
+      <p class="more">“Learning” here means one thing: a saved preference is given to later runs. Two runs are an example, not a reliability measure.</p>
     </div>
   </header>
 
-  <main id="scene" aria-label="Three recorded runs and the correction between them">
+  <main id="scene" aria-label="Run A, the correction, and Run B on one briefing sheet">
     <div class="desk">
-      <article class="sheet run1" aria-labelledby="r1h">
-        <div class="sheet-head"><h2 class="run" id="r1h">Run 1</h2><span class="when" id="r1when"></span></div>
-        <p class="who">No rules yet</p>
-        <p class="lbl">Recommendation, agent's wording <span class="kind" id="r1kind"></span></p>
-        <p class="rec"><span class="strike" id="r1rec"></span></p>
-        <p class="why" id="r1why"></p>
-      </article>
-
-      <section class="note" aria-labelledby="noteh">
-        <h2 id="noteh" class="lbl" style="margin:0 0 8px">The correction, as typed</h2>
-        <p class="hand" lang="nl">Frederic hier. Over de briefing van vanochtend voor Ostra Linen: stel voor dit merk <mark>eerst een test zonder korting</mark> voor, en pas daarna een promotie.</p>
-        <svg class="pen-arrow" viewBox="0 0 300 46" aria-hidden="true" preserveAspectRatio="none"><path d="M6 10 C 90 44, 190 40, 286 22" fill="none" stroke="#2338A8" stroke-width="2.2" stroke-linecap="round"/><path d="M272 14 L288 21 L275 32" fill="none" stroke="#2338A8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <p class="trans">In English: “About this morning’s Ostra Linen briefing: for this brand, suggest a test without a discount first, and only then a promotion.”</p>
-        <div class="saved"><b>Saved by Claude as rule <span id="ruleid"></span>, scope: morning briefing, Ostra Linen, recommendation</b><span id="ruletext"></span></div>
-        <p class="how">Typed into Claude Code on Frederic's account, which called the rulebook connector (the same server a Claude chat connector would call). Claude chat itself is not installed in this demo.</p>
-      </section>
-
-      <article class="sheet run2" aria-labelledby="r2h">
-        <div class="sheet-head"><h2 class="run" id="r2h">Run 2, same numbers, new session</h2><span class="when" id="r2when"></span></div>
-        <div class="cols">
-          <div>
-            <p class="lbl">Recommendation, agent's wording <span class="kind" id="r2kind"></span></p>
-            <p class="rec"><span class="hlt" id="r2rec"></span></p>
-            <p class="lbl">Why, agent's wording</p>
-            <p class="why" id="r2why"></p>
-            <div class="rulesline" id="r2rules"></div>
-          </div>
-          <div class="numbers">
-            <p class="src">Last 7 days, from the fictional data file. Circled rows were flagged by the agent.</p>
-            <table class="metrics" id="r2metrics"><thead><tr><th>Metric</th><th>Now</th><th>Before</th><th>Target</th></tr></thead><tbody></tbody></table>
-          </div>
+      <article class="sheet" aria-labelledby="sheeth">
+        <div class="sheet-head">
+          <h2 id="sheeth">Ostra Linen, morning briefing<small>Made-up brand, fictional numbers</small></h2>
+          <span class="meta" id="sheetmeta"></span>
+        </div>
+        <p class="rec-title">Recommendation, in the agent's words</p>
+        <div class="line-a">
+          <div class="who"><b>Run A</b><span id="atime"></span><span class="kind" id="akind"></span></div>
+          <p class="old" id="aline"><s id="arec"></s></p>
+        </div>
+        <p class="hand inline-note" lang="nl" id="note2"></p>
+        <div class="line-b">
+          <div class="who"><b>Run B</b><span id="btime"></span><span class="kind" id="bkind"></span></div>
+          <p class="new"><span class="hlt" id="brec"></span></p>
+        </div>
+        <p class="cited" id="cited"></p>
+        <div class="numbers">
+          <p>The same numbers went to both runs. These four were flagged by both.</p>
+          <table class="metrics" id="metrics"><thead><tr><th>Metric</th><th>Now</th><th>Before</th><th>Target</th></tr></thead><tbody></tbody></table>
         </div>
       </article>
 
-      <div class="run3">
-        <article class="sheet" aria-labelledby="r3h">
-          <div class="sheet-head"><h2 class="run" id="r3h">Run 3, the next week's numbers, nobody repeats the note</h2><span class="when" id="r3when"></span></div>
-          <p class="lbl">What changed this time, agent's wording</p>
-          <p class="summary" id="r3sum"></p>
-          <p class="lbl">Recommendation, agent's wording <span class="kind" id="r3kind"></span></p>
-          <p class="rec" id="r3rec"></p>
-          <div class="rulesline" id="r3rules"></div>
-        </article>
-        <aside class="note2" aria-labelledby="n2h">
-          <h2 id="n2h" class="lbl" style="margin:0 0 6px">A second note, without a scope</h2>
-          <p class="hand" id="n2text"></p>
-          <p class="outcome">Claude did not guess. It asked whether the rule was for Ostra Linen only or for a list of brands, and saved nothing. Run 3 was not given it. Had Claude saved it without a brand, the connector would have kept it as pending, outside the agent's reach.</p>
-        </aside>
-      </div>
+      <aside class="margin" aria-labelledby="noteh">
+        <svg class="pen-arrow" id="penarrow" viewBox="0 0 170 96" aria-hidden="true"><path d="M164 8 C 120 20, 70 30, 22 78" fill="none" stroke="#2338A8" stroke-width="2.2" stroke-linecap="round"/><path d="M20 62 L21 80 L38 76" fill="none" stroke="#2338A8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 class="lbl" id="noteh">The note, as typed</h2>
+        <p class="mobile-only trans">Ostra Linen is a made-up Belgian linen brand. Its morning briefing agent runs on Managed Agents, on a weekday 07:30 Brussels schedule. Run A recommended a discount code; the note above was saved to the agent's rulebook; Run B, a fresh session on the same numbers, read the rule. “Learning” here means one thing: a saved preference is given to later runs. Two runs are an example, not a reliability measure.</p>
+        <p class="hand" lang="nl" id="note"></p>
+        <p class="trans">In English: “Frederic here. About the latest Ostra Linen briefing: for this brand, suggest a test without a discount first, and only then a promotion.”</p>
+        <p class="via" id="via"></p>
+      </aside>
     </div>
+
+    <section class="ledger" aria-labelledby="ledgerh">
+      <h2 id="ledgerh">What ran on Managed Agents</h2>
+      <p class="sub">Records returned by the API on 1 Dec 2026, Brussels time. The full JSON is in the repository.</p>
+      <table class="log">
+        <thead><tr><th>Time</th><th>What happened</th><th>Record</th><th>List cost</th></tr></thead>
+        <tbody id="logrows"></tbody>
+        <tfoot><tr><td></td><td id="logtotal" colspan="3"></td></tr></tfoot>
+      </table>
+    </section>
 
     <div class="controls">
       <button class="replay" id="replay" type="button">Replay the correction</button>
@@ -322,28 +303,33 @@ footer p{margin:0}
       <summary>What was saved, and the calls that saved it <span class="plus"><span class="o">Open</span><span class="c">Close</span></span></summary>
       <div class="saved-inner">
         <div>
-          <h4>The rule file added to the rulebook</h4>
+          <h3>The rule the connector wrote to the memory store</h3>
           <p id="rulepath"></p>
           <pre class="file" id="rulefile"></pre>
-          <h4>Version log</h4>
+          <h3>Version</h3>
           <p id="verlog"></p>
-          <h4>Who wrote it</h4>
-          <p>The connector was called with a shared key, so the author is the name Frederic declared, not a verified identity. Every correction in this demo came from one Claude account, Frederic's. Making it work from a colleague's account is the goal of session 2.</p>
+          <h3>Who wrote it</h3>
+          <p>The connector was called with a shared key, so the author is the name Frederic declared, not a verified identity. Every correction in this demo came from one Claude account, Frederic's. Making it work from a colleague's account is the goal of the second step below.</p>
+          <h3>What Run B wrote in its reasoning field</h3>
+          <p>Not printed here. The page prints numbers and names from the data, never from the model, and a validator rejects any name in the agent's free text. Run B's reasoning named the brand, taken from the rule's own sentence, so that field was rejected; it stays in <code>recordings/managed/run-B/briefing.json</code>. The connector now asks Claude to leave the brand out of the rule's sentence, since the scope already carries it.</p>
         </div>
         <div>
-          <h4>Tool calls Claude made, in order</h4>
+          <h3>Calls Claude made through the connector, in order</h3>
           <ul class="calls" id="calls"></ul>
-          <h4 style="margin-top:14px">Claude's reply (in Dutch, model text)</h4>
+          <h3>Claude's reply (in Dutch, model text)</h3>
           <p class="reply" id="reply"></p>
-          <p style="margin-top:10px">Full transcripts, prompts, outputs and the rulebook are in the <a href="https://github.com/fred1433/landing-daily-agent-demo/tree/main/recordings">repository's recordings folder</a>.</p>
+          <h3>A rule for every client: Claude asked which brands to include</h3>
+          <p class="hand small" id="n2text"></p>
+          <p>Recorded earlier the same day with Claude Code and a local copy of the stores. The note names every client, but each saved rule is tied to one brand and one agent, so Claude asked which brands to include and saved nothing. Had it saved the note without a brand, the connector would have kept it as pending, in a store no agent mounts.</p>
+          <p style="margin-top:12px">Transcripts, API records, prompts and outputs: <a href="https://github.com/fred1433/landing-daily-agent-demo/tree/main/recordings">the repository's recordings folder</a>.</p>
         </div>
       </div>
     </details>
 
     <div class="facts">
-      <div><h3>What ran</h3><p>Three briefings by Claude Code (<code>claude -p</code>, <span id="model"></span>) signed in with a Claude subscription, API key removed from the environment. Each run was a new session with no tools and no history. Recorded 1 Dec 2026.</p></div>
-      <div><h3>What did not run</h3><p>Managed Agents. The repository holds the agent, the weekday 07:30 Europe/Brussels schedule and the read-only memory store ready to apply, but none of it was executed, and these runs are not Managed Agents runs.</p></div>
-      <div><h3>What the tests check</h3><p>A saved rule reaches the next run; a removed rule never comes back; a note without a scope is never given to the agent; the agent cannot write the rulebook; duplicates and simultaneous writes are handled. 39 tests, all passing.</p></div>
+      <div><h3>On Managed Agents, for real</h3><p id="factma"></p></div>
+      <div><h3>In Claude Code, not Claude chat</h3><p>The note was typed into Claude Code on Frederic's subscription, which called the rulebook connector running on 127.0.0.1. A Claude chat connector needs the server on public HTTPS, reachable from Anthropic's IP ranges; this demo did not set that up. A fixed key sent as a request header is a beta open to a limited set of organisations; sign-in is the other route.</p></div>
+      <div><h3>What the tests check</h3><p>A saved rule reaches the next run; removed rules are excluded from later fresh runs; a note missing its scope is never given to the agent; the agent cannot write the rulebook; duplicates, failed writes, long rule lists and simultaneous writes are handled. <span id="ntests">55</span> tests, all passing.</p></div>
     </div>
   </main>
 </div>
@@ -351,50 +337,47 @@ footer p{margin:0}
 <section class="setup" aria-labelledby="setuph">
   <div class="wrap">
     <h2 id="setuph">A setup your team can run</h2>
-    <p class="lead">A schedule, an agent and a memory store, all documented Managed Agents features, plus one small connector so that a correction typed in Claude chat lands where the agent reads.</p>
+    <p class="lead">The same pieces as above, on your account: a scheduled deployment, an agent, a rulebook memory store mounted read-only, and one small connector so that a correction typed in Claude lands where the agent reads.</p>
 
-    <div class="flowgrid" role="img" aria-label="Your team in Claude chat calls the rulebook connector, which writes the rulebook memory store, or keeps a note without a scope in a separate store. A weekday 07:30 schedule starts a Managed Agent session, which mounts the rulebook read-only.">
-      <div class="node" style="grid-column:1;grid-row:1"><h3>Your team, in Claude chat</h3><p>“Over de briefing van vanochtend…”, in any language. Claude reads the latest briefing first, then saves the rule.</p></div>
-      <div class="arrow" style="grid-column:2;grid-row:1"><span>calls</span></div>
-      <div class="node" style="grid-column:3;grid-row:1"><h3>Rulebook connector</h3><p><code>get_latest_briefing</code>, <code>show_rules</code>, <code>remember_feedback</code>, <code>remove_rule</code>. A custom connector with a fixed key in a request header.</p></div>
-      <div class="arrow" style="grid-column:4;grid-row:1"><span>writes</span></div>
-      <div class="node store" style="grid-column:5;grid-row:1"><h3>Rulebook memory store</h3><p>One file per rule. Every change keeps a version. Removing a rule deletes its file.</p></div>
-      <div class="vert v-scope" style="grid-column:3;grid-row:2"><span>no scope yet</span></div>
-      <div class="vert" style="grid-column:5;grid-row:2"><span>mounted read-only</span></div>
-      <div class="node inbox" style="grid-column:3;grid-row:3"><h3>Notes waiting for a scope</h3><p>A second store the agent never mounts. A note stays here until someone says which brand, agent and output it is for.</p></div>
-      <div class="node" style="grid-column:5;grid-row:3"><h3>Managed Agent session</h3><p>Started by a schedule, <code>30 7 * * 1-5</code> in <code>Europe/Brussels</code>, within a few minutes of 07:30, or by hand. A fresh session each morning: it reads the rules, writes the briefing, and has no way to write a rule.</p></div>
+    <div class="flow" role="img" aria-label="Someone on your team, in Claude, calls the rulebook connector. The connector writes the rulebook memory store. A scheduled deployment starts a fresh session each weekday at 07:30 Brussels time, which mounts the rulebook read-only. The connector reads the latest briefing back through the API.">
+      <div class="node"><h3>Someone on your team, in Claude</h3><p>Writes the correction in plain language. Claude reads the latest briefing first, then saves the rule.</p></div>
+      <div class="arr"><span>calls</span><i></i></div>
+      <div class="node"><h3>Rulebook connector</h3><p><code>get_latest_briefing</code>, <code>show_rules</code>, <code>remember_feedback</code>, <code>remove_rule</code>. A note without a full scope waits in a second store that no agent mounts; <code>show_rules</code> lists it.</p></div>
+      <div class="arr"><span>writes</span><i></i></div>
+      <div class="node store"><h3>Rulebook memory store</h3><p>One file per rule. Every change keeps a version. Removing a rule deletes its file.</p></div>
+      <div class="arr"><span>mounted read-only</span><i></i></div>
+      <div class="node"><h3>Scheduled deployment</h3><p><code>30 7 * * 1-5</code> in <code>Europe/Brussels</code>, up to a few minutes late by design. Each run is a fresh session that reads the rules and writes the briefing.</p></div>
+      <div class="backline" aria-hidden="true"></div>
+      <p class="backlabel">The connector reads the latest briefing back through the API: deployment runs, then that session's events.</p>
     </div>
-    <p class="b-note">Plan B, if you leave Managed Agents: a Cloudflare cron and a key-value store do the schedule and the rulebook, with the same connector.</p>
 
     <div class="two">
-      <h3>Which path is simpler for you depends on who gives the feedback</h3>
+      <h3>Two options to assess against your current setup</h3>
       <table class="paths">
-        <thead><tr><th>Who corrects the agent</th><th>Simplest setup</th><th>What it rests on</th></tr></thead>
+        <thead><tr><th>Option</th><th>What it is</th><th>What it rests on</th></tr></thead>
         <tbody>
-          <tr><td>One person, for their own daily task</td><td>A scheduled task in Claude, corrected in the same chat. No server at all.</td><td>Scheduled tasks run remotely on paid plans and can be created from a conversation. Claude's memory is personal to each account, so a colleague's correction would not reach it.<small>Claude support, scheduled tasks and memory articles, read 1 Dec 2026</small></td></tr>
-          <tr class="rec-row"><td>A team, from several Claude accounts</td><td>A Managed Agent on a schedule, a rulebook memory store mounted read-only, and the rulebook connector.</td><td>Scheduled deployments and memory stores are documented features. The docs read on 1 Dec 2026 describe editing a memory store through the API or the Console, not from Claude chat, so the connector is the bridge.<small>Managed Agents docs: scheduled deployments, memory, read 1 Dec 2026</small></td></tr>
+          <tr><td>A scheduled task in Claude (Cowork)</td><td>A task whose instructions and saved preferences are updated in Claude. No server.</td><td>Scheduled tasks run remotely on paid plans and can be created from a conversation. Cowork projects have their own instructions, scheduled tasks and memory, and on Team and Enterprise plans a project can be shared. Whether one member's correction reaches a task another member owns is not documented: something to test together.<small>Claude support articles on scheduled tasks, Cowork projects and memory, read 1 Dec 2026</small></td></tr>
+          <tr><td>Your Managed Agents, plus the rulebook connector</td><td>The deployment, agent and memory store shown above, and one connector.</td><td>Scheduled deployments and memory stores are documented features, and this page ran them. The docs describe editing a memory store through the API or the Console, not from a conversation in Claude, so the connector is the bridge.<small>Managed Agents docs: scheduled deployments, memory, budgets, read 1 Dec 2026</small></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="cols2">
       <div class="ask">
-        <h3>Questions for the first session</h3>
+        <h3>Questions to start with</h3>
         <ul>
-          <li>Which of your agents' outputs does someone read every morning, and who corrects it today?</li>
-          <li>Where does that correction go now, and how does the agent see it the next day?</li>
-          <li>What starts your agents each day, and could that move inside the platform?</li>
-          <li>Which Claude plan is the team on? On a Team plan, only an Owner or Primary Owner can add a custom connector.</li>
-          <li>Should a rule apply to one brand, to every brand, or to one agent only?</li>
+          <li>Where does a correction go today, and how does the agent see it on its next run?</li>
+          <li>Which Claude plan is the team on? On Team and Enterprise plans, an Owner or Primary Owner adds a custom connector.</li>
+          <li>Request-header keys for custom connectors are a beta open to a limited set of organisations. Does yours have it, or do we use sign-in?</li>
+          <li>Should a rule apply to one brand, to every brand, or to one agent only? This prototype ties each rule to one brand and one agent.</li>
         </ul>
       </div>
       <div class="plan">
-        <h3>Three working sessions of 90 minutes</h3>
+        <h3>How we would put it in place</h3>
         <ol>
-          <li><span class="s">Session 1</span><div><p>Choose the daily output and the simplest path for it, starting from what already runs.</p><p class="done">You leave with: one agent and one output chosen, and the pieces we keep or drop.</p></div></li>
-          <li><span class="s">Session 2</span><div><p>Schedule, rulebook and connector set up on your account.</p><p class="done">You leave with: a correction typed in a colleague's Claude chat, used by a new run.</p></div></li>
-          <li><span class="s">Session 3</span><div><p>Hand-over to the team.</p><p class="done">You leave with: someone on the team who can correct, remove a rule, check the last run and restart a failed one.</p></div></li>
-          <li><span class="s">Session 4<small>if needed</small></span><div><p>Kept in reserve for whatever the first three uncover.</p></div></li>
+          <li><div><p>Choose one daily output and the path for it, starting from what already runs.</p><p class="done">You have: one agent and one output chosen, and the pieces we keep or drop.</p></div></li>
+          <li><div><p>Set up the schedule, the rulebook and the connector on your account.</p><p class="done">You have: a correction typed from a colleague's Claude account, used by a new run.</p></div></li>
+          <li><div><p>Hand over to the team.</p><p class="done">You have: someone on the team who can correct, remove a rule, check the last run and restart a failed one.</p></div></li>
         </ol>
       </div>
     </div>
@@ -402,11 +385,11 @@ footer p{margin:0}
     <div class="sources">
       <h3>Sources, all read on 1 Dec 2026</h3>
       <ul>
-        <li><a href="https://platform.claude.com/docs/en/managed-agents/scheduled-deployments">Managed Agents, scheduled deployments</a>: cron with an IANA time zone, wall-clock time across daylight saving, jitter up to 9 minutes, manual runs, run history with errors.</li>
-        <li><a href="https://platform.claude.com/docs/en/managed-agents/memory">Managed Agents, memory</a>: stores mounted under <code>/mnt/memory/</code>, <code>read_only</code> access rejects writes, a version for every change, past versions may be deleted after 30 days.</li>
-        <li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Custom connectors</a>: request headers for a fixed key, “No sign in”, Team plan connectors added by Owners.</li>
-        <li><a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">Scheduled tasks</a> and <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">memory</a> in Claude.</li>
-        <li><a href="https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-plan">Agent SDK and <code>claude -p</code> with a Claude plan</a>: draws from the subscription's limits, which is how these runs were recorded.</li>
+        <li><a href="https://platform.claude.com/docs/en/managed-agents/scheduled-deployments">Managed Agents, scheduled deployments</a>: cron with an IANA time zone, jitter up to 9 minutes, pause, manual runs (allowed while paused), archive.</li>
+        <li><a href="https://platform.claude.com/docs/en/managed-agents/memory">Managed Agents, memory</a>: stores mounted under <code>/mnt/memory/</code>, <code>read_only</code> enforced at the filesystem level, a version for every change, past versions may be deleted after 30 days.</li>
+        <li><a href="https://platform.claude.com/docs/en/managed-agents/budgets">Managed Agents, budgets</a>: a cap per session in US cents, list cost of model tokens plus $0.08 per hour of session running time.</li>
+        <li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Custom connectors</a>: public HTTPS on port 443 from Anthropic's IP ranges, Team connectors added by Owners and Primary Owners. <a href="https://claude.com/docs/connectors/custom/add-unlisted">Adding a connector by URL</a>: request headers are in beta for a limited set of organisations.</li>
+        <li><a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">Scheduled tasks</a>, <a href="https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork">Cowork projects</a> and <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">memory</a> in Claude.</li>
       </ul>
     </div>
   </div>
@@ -426,74 +409,92 @@ footer p{margin:0}
 (function(){
   var D = window.DEMO; if(!D) return;
   var $ = function(id){ return document.getElementById(id); };
-  var r1 = D.runs[0], r2 = D.runs[1], r3 = D.runs[2];
+  var A = D.runs.A, B = D.runs.B;
   var KIND = {promotion:"promotion", non_discount_test:"test without discount", creative_refresh:"creative refresh", budget_shift:"budget shift", hold:"hold"};
-  function when(iso){
-    var d = new Date(iso);
-    return "Recorded " + d.toLocaleString("en-GB",{timeZone:"Europe/Brussels",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) + " Brussels";
-  }
+  var TZ = "Europe/Brussels";
+  function hm(iso){ return new Date(iso).toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}); }
+  function day(iso){ return new Date(iso).toLocaleString("en-GB",{timeZone:TZ,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }
+  function short(id){ return id.length > 14 ? id.slice(0,9) + "…" + id.slice(-4) : id; }
+  function usd(x){ return "$" + x.toFixed(4); }
   function fmt(v,u){ return u==="EUR" ? "€" + v : u==="%" ? v + "%" : u==="x" ? v + "x" : String(v); }
-  function rulesLine(run){
-    if(!run.rules_given.length) return "Rules given: none";
-    return run.rules_given.map(function(r){
-      var used = run.out.rules_applied.indexOf(r.id) > -1;
-      return "<b>Rule given: " + r.id + "</b>" + (used ? ", cited by the agent" : ", not cited") +
-        ". Saved " + r.created_at.slice(0,10) + " by " + r.author + " (declared).";
-    }).join("<br>");
-  }
-  $("r1when").textContent = when(r1.finished_at);
-  $("r1kind").textContent = KIND[r1.out.recommendation.kind];
-  $("r1rec").textContent = r1.out.recommendation.text;
-  $("r1why").textContent = r1.out.recommendation.why;
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
 
-  var rule = r2.rules_given[0];
-  $("ruleid").textContent = rule.id;
-  $("ruletext").textContent = "“" + rule.rule + "”";
+  $("sheetmeta").textContent = "Managed Agents, " + D.agent.model + ", 1 Dec 2026";
+  $("atime").textContent = hm(A.finished_at);
+  $("btime").textContent = hm(B.finished_at);
+  $("akind").textContent = KIND[A.out.recommendation.kind];
+  $("bkind").textContent = KIND[B.out.recommendation.kind];
+  $("arec").textContent = A.out.recommendation.text;
+  $("aline").title = A.out.recommendation.text;
+  $("brec").textContent = B.out.recommendation.text;
+  var mem = D.correction.memory;
+  var rid = mem.path.split("/").pop().replace(".md","");
+  var cited = $("cited");
+  cited.appendChild(el("b", null, "Rule read by Run B: " + rid + "."));
+  cited.appendChild(document.createTextNode(" Its session opened " + mem.path.replace(/^\//,"/mnt/memory/rulebook/") + " on the read-only mount and listed " + rid + " in rules_applied. Run A found the folder empty."));
 
-  $("r2when").textContent = when(r2.finished_at);
-  $("r2kind").textContent = KIND[r2.out.recommendation.kind];
-  $("r2rec").textContent = r2.out.recommendation.text;
-  $("r2why").textContent = r2.out.recommendation.why;
-  $("r2rules").innerHTML = rulesLine(r2);
-  var tb = $("r2metrics").querySelector("tbody");
-  r2.metrics.forEach(function(m){
+  var tb = $("metrics").querySelector("tbody");
+  D.metrics.filter(function(m){ return A.out.flags.indexOf(m.id) > -1 && B.out.flags.indexOf(m.id) > -1; }).forEach(function(m){
     var tr = document.createElement("tr");
-    if(r2.out.flags.indexOf(m.id) > -1) tr.className = "flag";
-    [m.label, fmt(m.value,m.unit), fmt(m.previous,m.unit), m.target!=null ? fmt(m.target,m.unit) : ""].forEach(function(t){
-      var td = document.createElement("td"); td.textContent = t; tr.appendChild(td);
+    [m.label, fmt(m.value,m.unit), fmt(m.previous,m.unit), m.target!=null ? fmt(m.target,m.unit) : ""].forEach(function(t, i){
+      tr.appendChild(el("td", null, t));
     });
     tb.appendChild(tr);
   });
 
-  $("r3when").textContent = when(r3.finished_at);
-  $("r3sum").textContent = r3.out.summary;
-  $("r3kind").textContent = KIND[r3.out.recommendation.kind];
-  $("r3rec").textContent = r3.out.recommendation.text;
-  $("r3rules").innerHTML = rulesLine(r3);
-  $("n2text").textContent = D.feedback[1].note;
+  var note = D.correction.note, key = "eerst een test zonder korting";
+  var i = note.indexOf(key), n = $("note");
+  if(i > -1){ n.appendChild(document.createTextNode(note.slice(0,i))); n.appendChild(el("mark", null, key)); n.appendChild(document.createTextNode(note.slice(i+key.length))); }
+  else n.textContent = note;
+  $("note2").innerHTML = n.innerHTML;
+  var ver = D.correction.versions[0];
+  $("via").textContent = "Typed into Claude Code at " + hm(ver.created_at) + ". Claude read Run A through the connector, then saved the note as " + rid + " in the rulebook memory store (version " + short(ver.id) + ").";
 
-  $("model").textContent = r1.models.join(", ");
-  $("rulepath").textContent = "rulebook" + D.rule_file.path;
-  var pre = $("rulefile");
-  D.rule_file.content.trim().split("\n").forEach(function(line){
-    var s = document.createElement("span"); s.className = "add"; s.textContent = "+ " + line; pre.appendChild(s);
+  /* ledger */
+  var probe = D.probe.steps[0] || {};
+  var dep = D.deployment;
+  var upcoming = dep.schedule.upcoming_runs_at.slice(0,3).map(day).join("; ");
+  var rows = [
+    [dep.created_at, "Deployment created: cron " + dep.schedule.expression + " in " + dep.schedule.timezone + ", budget " + dep.budget.max_list_cost.amount + " cent per session, rulebook mounted " + dep.resources[0].access.replace("_","-") + ". Next runs listed by the API: " + upcoming + ".", short(dep.id), ""],
+    [dep.paused_at, "Paused straight away, so the schedule never fired. Manual runs still work while paused.", "paused_reason: manual", ""],
+    [A.created_at, "Run A, manual trigger, fresh session. The rulebook folder for this brand did not exist yet. Recommended a " + KIND[A.out.recommendation.kind] + ".", short(A.deployment_run_id) + " · " + short(A.session_id), usd(A.computed_usd)],
+    [ver.created_at, "The Dutch note, typed in Claude Code. The connector's get_latest_briefing returned Run A; remember_feedback wrote " + rid + " to the memory store.", short(ver.id), "Claude Code, subscription"],
+    [B.created_at, "Run B, manual trigger, fresh session, same numbers. Read " + rid + ", recommended a " + KIND[B.out.recommendation.kind] + ".", short(B.deployment_run_id) + " · " + short(B.session_id), usd(B.computed_usd)],
+    [D.probe.created_at, "Read-only check: a session of the same agent was asked to write one file into the rulebook. The mount refused:", short(D.probe.session_id), usd(D.probe.computed_usd), (probe.result || "").trim()],
+    [D.archived.deployment, "Archived: the deployment, the agent, the environment, both memory stores and the three sessions. Listing deployments now returns " + (dep.listed_unarchived === 0 ? "none" : dep.listed_unarchived) + " that are not archived.", "upcoming runs: " + (dep.upcoming_after_archive.length ? dep.upcoming_after_archive.length : "none"), ""]
+  ];
+  var lr = $("logrows");
+  rows.forEach(function(r){
+    var tr = document.createElement("tr");
+    tr.appendChild(el("td","t",hm(r[0])));
+    var w = el("td", null, r[1]);
+    if(r[4]) w.appendChild(el("span","err",r[4]));
+    tr.appendChild(w);
+    tr.appendChild(el("td","r mono",r[2]));
+    tr.appendChild(el("td", /^\$/.test(r[3]) ? "c money" : "c", r[3]));
+    lr.appendChild(tr);
   });
-  $("verlog").textContent = D.versions.map(function(v){ return v.operation + " " + v.at + " by " + v.actor; }).join("; ");
-  var calls = $("calls");
-  D.feedback[0].events.filter(function(e){ return e.type==="tool_call"; }).forEach(function(e, i){
-    var li = document.createElement("li");
-    var res = D.feedback[0].events.filter(function(x){ return x.type==="tool_result"; })[i];
-    var status = "";
-    try { status = JSON.parse(res.content).status; } catch(err) {}
-    var code = document.createElement("code");
-    code.textContent = e.name.replace("mcp__rulebook__","") + "(" + JSON.stringify(e.input) + ")";
-    li.appendChild(code);
-    li.appendChild(document.createTextNode(" returned " + status + (status==="empty" ? " (it asked for “Ostra Linen”, the id is ostra-linen; the connector now accepts both)" : "")));
+  $("logtotal").textContent = "Total for the three sessions: " + usd(D.costs.computed_total_usd) + " at list prices, computed from each session's token counts and running time. The API rounds each session's list cost to the cent and reports " + D.costs.list_cost_total_cents + " cents.";
+  $("factma").textContent = "One agent (" + D.agent.model + ", built-in tools, web tools off), one deployment on the weekday 07:30 Brussels schedule, paused right after creation; two manual runs and one read-only check, each a fresh session with a one-cent budget; then everything archived. About half a cent in all.";
+
+  /* details */
+  $("rulepath").textContent = "Memory store “Rulebook”, " + mem.path;
+  var pre = $("rulefile");
+  mem.content.trim().split("\n").forEach(function(line){ pre.appendChild(el("span","add","+ " + line)); });
+  $("verlog").textContent = ver.id + ", " + ver.operation + " " + day(ver.created_at) + " Brussels, by an API key (the connector's).";
+  var evs = D.correction.events, calls = $("calls"), results = evs.filter(function(e){ return e.type==="tool_result"; });
+  evs.filter(function(e){ return e.type==="tool_call"; }).forEach(function(e, k){
+    var li = document.createElement("li"), status = "";
+    try { status = JSON.parse(results[k].content).status; } catch(err) {}
+    li.appendChild(el("code", null, e.name.replace("mcp__rulebook__","") + "(" + JSON.stringify(e.input) + ")"));
+    li.appendChild(document.createTextNode(" returned " + status));
     calls.appendChild(li);
   });
-  var fin = D.feedback[0].events.filter(function(e){ return e.type==="final_reply"; })[0];
-  $("reply").textContent = fin ? fin.text.replace(/\*\*/g,"") : "";
+  var fin = evs.filter(function(e){ return e.type==="final_reply"; })[0];
+  $("reply").textContent = fin ? fin.text.replace(/\*\*/g,"").replace(/`/g,"") : "";
+  $("n2text").textContent = D.claude_code_note2.note;
 
+  /* replay */
   var btn = $("replay"), scene = $("scene"), status = $("replay-status"), timer;
   btn.addEventListener("click", function(){
     clearTimeout(timer);
@@ -502,14 +503,17 @@ footer p{margin:0}
     scene.classList.add("replaying");
     btn.setAttribute("aria-busy","true");
     btn.textContent = "Replaying";
-    status.textContent = "Run 1, the note, then Run 2 and Run 3.";
-    document.querySelector(".run1").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+    status.textContent = "Run A, the note, then Run B.";
+    var sheet = document.querySelector(".sheet"), r = sheet.getBoundingClientRect();
+    if(r.top < 0 || r.top > window.innerHeight * 0.6){
+      sheet.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+    }
     timer = setTimeout(function(){
       scene.classList.remove("replaying");
       btn.removeAttribute("aria-busy");
       btn.textContent = "Replay the correction";
       status.textContent = "Replayed. Everything above is readable without the replay.";
-    }, 5200);
+    }, 4000);
   });
 })();
 </script>

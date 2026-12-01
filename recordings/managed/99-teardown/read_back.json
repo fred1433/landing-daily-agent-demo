@@ -1,0 +1,537 @@
+{
+  "deployment": {
+    "id": "depl_01N8SzcPk6jGm3tQN157Kq7e",
+    "agent": {
+      "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+      "type": "agent",
+      "version": 1
+    },
+    "archived_at": "2026-12-01T13:54:31.725468Z",
+    "created_at": "2026-12-01T13:52:35.408380Z",
+    "description": null,
+    "environment_id": "env_01Q2pJ9Bv3heruQaggFDZWUe",
+    "initial_events": [
+      {
+        "content": [
+          {
+            "text": "Brand id: ostra-linen\nBrand: Ostra Linen (Made-up Belgian brand selling mid-priced linen bedding and table linen online. Most of its yearly revenue comes in November and December.)\nPeriod: Last 7 days (fictional data)\n\nContext:\n- December gifting peak has started.\n- A sitewide 20% Black Friday code ended four days ago; while it ran, the abandoned checkout flow converted at its best rate of the year.\n- Last December, a 15% code added to the abandoned checkout flow brought its placed-order rate back within two days.\n- Overstock: duvet covers in a discontinued colour, about six weeks of stock.\n- On-site searches for 'discount code' doubled since the code ended.\n\nMetrics (id | label | this week | previous week | target):\n- mer | MER (revenue / total ad spend) | 3.4x | 4.3x | 4x\n- cac | Blended CAC | EUR 46 | EUR 35 | EUR 38\n- abandoned_checkout_rpr | Abandoned checkout flow, revenue per recipient | EUR 1.9 | EUR 2.7 | -\n- abandoned_checkout_conv | Abandoned checkout flow, placed-order rate | 3.1% | 4.6% | -\n- welcome_rpr | Welcome flow, revenue per recipient | EUR 2.4 | EUR 2.5 | -\n- post_purchase_rpr | Post-purchase flow, revenue per recipient | EUR 0.8 | EUR 0.8 | -\n\nRead the rulebook for brand id ostra-linen as your instructions say, then write today's briefing as the JSON object described in your instructions.",
+            "type": "text"
+          }
+        ],
+        "type": "user.message"
+      }
+    ],
+    "metadata": {},
+    "name": "Ostra Linen morning briefing (demo)",
+    "paused_reason": null,
+    "resources": [
+      {
+        "memory_store_id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+        "type": "memory_store",
+        "access": "read_only",
+        "instructions": "Agency rulebook. One file per rule under <brand>/<agent>/. Read it before writing the briefing. Read-only for you."
+      }
+    ],
+    "schedule": {
+      "expression": "30 7 * * 1-5",
+      "timezone": "Europe/Brussels",
+      "type": "cron",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "status": "active",
+    "type": "deployment",
+    "updated_at": "2026-12-01T13:54:31.725468Z",
+    "vault_ids": [],
+    "budget": {
+      "max_list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "type": "limit"
+    }
+  },
+  "agent": {
+    "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+    "archived_at": "2026-12-01T13:54:32.947942Z",
+    "created_at": "2026-12-01T13:52:34.292595Z",
+    "description": null,
+    "execution_identity": {
+      "type": "service_account"
+    },
+    "mcp_servers": [],
+    "metadata": {},
+    "model": {
+      "id": "claude-haiku-5-5",
+      "effort": {
+        "type": "medium"
+      },
+      "inference_geo": null,
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "Morning briefing (demo)",
+    "skills": [],
+    "system": "You write the 07:30 morning briefing that an e-commerce performance agency reads about one client brand.\n\nThe user message gives the brand id, the brand's numbers for the last seven days and a few lines of context.\n\nThe agency's rulebook is a memory store mounted read-only under /mnt/memory/ (its exact path is in the memory section of your instructions). Before writing, list the folder <rulebook mount>/<brand id>/morning-briefing/ and read every file in it. Each file is one rule the team saved after reading an earlier briefing; the rule id is the file name without \".md\". If the folder does not exist, there are no rules yet. Follow every rule. If a rule changes what you would otherwise recommend, say so in \"why\" and list the rule id in \"rules_applied\". Never list a rule id you did not read. You cannot change the rulebook: corrections come from the team through the rulebook connector.\n\nYour final message is one JSON object and nothing else:\n{\n  \"flags\": [ids of the metrics that need attention today, taken from the metric ids given],\n  \"summary\": \"one or two plain sentences on what changed\",\n  \"recommendation\": {\n    \"kind\": \"promotion\" | \"non_discount_test\" | \"creative_refresh\" | \"budget_shift\" | \"hold\",\n    \"text\": \"the one thing the team should do today\",\n    \"why\": \"the reasoning, in one or two sentences\"\n  },\n  \"rules_applied\": [rule ids you followed, or an empty list]\n}\n\nWriting rules for the three text fields: no digits, no percentages, no currency amounts, no brand name, no person's name. The page prints the numbers and names itself from the data, so describe direction and size in words (\"fell sharply\", \"back above target\").\n",
+    "tools": [
+      {
+        "configs": [
+          {
+            "enabled": false,
+            "name": "web_fetch",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "web_fetch",
+            "url_sources": null,
+            "allowed_domains": null,
+            "blocked_domains": null,
+            "max_content_tokens": null
+          },
+          {
+            "enabled": false,
+            "name": "web_search",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "web_search",
+            "allowed_domains": null,
+            "blocked_domains": null,
+            "user_location": null
+          }
+        ],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "updated_at": "2026-12-01T13:52:34.292595Z",
+    "version": 1
+  },
+  "environment": {
+    "id": "env_01Q2pJ9Bv3heruQaggFDZWUe",
+    "archived_at": "2026-12-01T13:54:33.410457Z",
+    "config": {
+      "networking": {
+        "allow_mcp_servers": false,
+        "allow_package_managers": false,
+        "allowed_hosts": [],
+        "type": "limited"
+      },
+      "packages": {
+        "apt": [],
+        "cargo": [],
+        "gem": [],
+        "go": [],
+        "npm": [],
+        "pip": [],
+        "type": "packages"
+      },
+      "type": "cloud"
+    },
+    "created_at": "2026-12-01T13:52:33.245297Z",
+    "description": null,
+    "metadata": {},
+    "name": "landing-demo-briefing",
+    "type": "environment",
+    "updated_at": "2026-12-01T13:54:33.410457Z",
+    "scope": "organization",
+    "state": "archived"
+  },
+  "rulebook_store": {
+    "id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+    "archived_at": "2026-12-01T13:54:33.671967Z",
+    "created_at": "2026-12-01T13:52:33.659477Z",
+    "description": "The agency's rules for its daily agents, one file per rule under <brand>/<agent>/. Written only by the rulebook connector.",
+    "metadata": {},
+    "name": "Rulebook",
+    "type": "memory_store",
+    "updated_at": "2026-12-01T13:54:33.671967Z"
+  },
+  "inbox_store": {
+    "id": "memstore_015htepfUhjBrhCvyF6Abqdb",
+    "archived_at": "2026-12-01T13:54:33.998848Z",
+    "created_at": "2026-12-01T13:52:33.972753Z",
+    "description": "Notes waiting for a scope. Never attached to an agent.",
+    "metadata": {},
+    "name": "Rulebook inbox",
+    "type": "memory_store",
+    "updated_at": "2026-12-01T13:54:33.998848Z"
+  },
+  "deployment_runs": [
+    {
+      "id": "drun_01RTppg1hXe4QvGL1o9p52Aw",
+      "agent": {
+        "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+        "type": "agent",
+        "version": 1
+      },
+      "created_at": "2026-12-01T13:53:48.793966Z",
+      "deployment_id": "depl_01N8SzcPk6jGm3tQN157Kq7e",
+      "error": null,
+      "session_id": "sesn_01EUQ8PoZC5iC5F9rHNfnGC4",
+      "trigger_context": {
+        "type": "manual"
+      },
+      "type": "deployment_run"
+    },
+    {
+      "id": "drun_01N8SzcPoUsmMA7wVJP1AMQ7",
+      "agent": {
+        "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+        "type": "agent",
+        "version": 1
+      },
+      "created_at": "2026-12-01T13:52:48.406353Z",
+      "deployment_id": "depl_01N8SzcPk6jGm3tQN157Kq7e",
+      "error": null,
+      "session_id": "sesn_01PcPokSkGbHfMZ7sHBWbxyz",
+      "trigger_context": {
+        "type": "manual"
+      },
+      "type": "deployment_run"
+    }
+  ],
+  "checked_at": "2026-12-01T13:54:35.619016+00:00",
+  "session_A": {
+    "id": "sesn_01PcPokSkGbHfMZ7sHBWbxyz",
+    "agent": {
+      "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+      "description": null,
+      "execution_identity": {
+        "type": "service_account"
+      },
+      "mcp_servers": [],
+      "model": {
+        "id": "claude-haiku-5-5",
+        "effort": {
+          "type": "medium"
+        },
+        "inference_geo": null,
+        "speed": "standard"
+      },
+      "multiagent": null,
+      "name": "Morning briefing (demo)",
+      "skills": [],
+      "system": "You write the 07:30 morning briefing that an e-commerce performance agency reads about one client brand.\n\nThe user message gives the brand id, the brand's numbers for the last seven days and a few lines of context.\n\nThe agency's rulebook is a memory store mounted read-only under /mnt/memory/ (its exact path is in the memory section of your instructions). Before writing, list the folder <rulebook mount>/<brand id>/morning-briefing/ and read every file in it. Each file is one rule the team saved after reading an earlier briefing; the rule id is the file name without \".md\". If the folder does not exist, there are no rules yet. Follow every rule. If a rule changes what you would otherwise recommend, say so in \"why\" and list the rule id in \"rules_applied\". Never list a rule id you did not read. You cannot change the rulebook: corrections come from the team through the rulebook connector.\n\nYour final message is one JSON object and nothing else:\n{\n  \"flags\": [ids of the metrics that need attention today, taken from the metric ids given],\n  \"summary\": \"one or two plain sentences on what changed\",\n  \"recommendation\": {\n    \"kind\": \"promotion\" | \"non_discount_test\" | \"creative_refresh\" | \"budget_shift\" | \"hold\",\n    \"text\": \"the one thing the team should do today\",\n    \"why\": \"the reasoning, in one or two sentences\"\n  },\n  \"rules_applied\": [rule ids you followed, or an empty list]\n}\n\nWriting rules for the three text fields: no digits, no percentages, no currency amounts, no brand name, no person's name. The page prints the numbers and names itself from the data, so describe direction and size in words (\"fell sharply\", \"back above target\").\n\n\nThe current date and time is Tuesday, December 1, 2026 at 2:52 PM CET (Europe/Brussels). The Unix timestamp for this same instant is 1796133167 (seconds since 1970-01-01T00:00:00 UTC).",
+      "tools": [
+        {
+          "configs": [
+            {
+              "enabled": false,
+              "name": "web_fetch",
+              "permission_policy": {
+                "type": "always_allow"
+              },
+              "type": "web_fetch",
+              "url_sources": null,
+              "allowed_domains": null,
+              "blocked_domains": null,
+              "max_content_tokens": null
+            },
+            {
+              "enabled": false,
+              "name": "web_search",
+              "permission_policy": {
+                "type": "always_allow"
+              },
+              "type": "web_search",
+              "allowed_domains": null,
+              "blocked_domains": null,
+              "user_location": null
+            }
+          ],
+          "default_config": {
+            "enabled": true,
+            "permission_policy": {
+              "type": "always_allow"
+            }
+          },
+          "type": "agent_toolset_20260401"
+        }
+      ],
+      "type": "agent",
+      "version": 1
+    },
+    "archived_at": "2026-12-01T13:54:32.036350Z",
+    "budget": {
+      "max_list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "type": "limit"
+    },
+    "created_at": "2026-12-01T13:52:48.149958Z",
+    "environment_id": "env_01Q2pJ9Bv3heruQaggFDZWUe",
+    "metadata": {},
+    "outcome_evaluations": [],
+    "resources": [
+      {
+        "memory_store_id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+        "type": "memory_store",
+        "access": "read_only",
+        "description": "The agency's rules for its daily agents, one file per rule under <brand>/<agent>/. Written only by the rulebook connector.",
+        "instructions": "Agency rulebook. One file per rule under <brand>/<agent>/. Read it before writing the briefing. Read-only for you.",
+        "mount_path": "/mnt/memory/rulebook",
+        "name": "Rulebook"
+      }
+    ],
+    "stats": {
+      "active_seconds": 12.917,
+      "duration_seconds": 103.886392
+    },
+    "status": "terminated",
+    "title": "Ostra Linen morning briefing (demo)",
+    "type": "session",
+    "updated_at": "2026-12-01T13:54:32.036350Z",
+    "usage": {
+      "active_seconds": 13.232,
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 10242
+      },
+      "cache_read_input_tokens": 19771,
+      "input_tokens": 8,
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "output_tokens": 1490,
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      }
+    },
+    "vault_ids": [],
+    "deployment_id": "depl_01N8SzcPk6jGm3tQN157Kq7e"
+  },
+  "session_B": {
+    "id": "sesn_01EUQ8PoZC5iC5F9rHNfnGC4",
+    "agent": {
+      "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+      "description": null,
+      "execution_identity": {
+        "type": "service_account"
+      },
+      "mcp_servers": [],
+      "model": {
+        "id": "claude-haiku-5-5",
+        "effort": {
+          "type": "medium"
+        },
+        "inference_geo": null,
+        "speed": "standard"
+      },
+      "multiagent": null,
+      "name": "Morning briefing (demo)",
+      "skills": [],
+      "system": "You write the 07:30 morning briefing that an e-commerce performance agency reads about one client brand.\n\nThe user message gives the brand id, the brand's numbers for the last seven days and a few lines of context.\n\nThe agency's rulebook is a memory store mounted read-only under /mnt/memory/ (its exact path is in the memory section of your instructions). Before writing, list the folder <rulebook mount>/<brand id>/morning-briefing/ and read every file in it. Each file is one rule the team saved after reading an earlier briefing; the rule id is the file name without \".md\". If the folder does not exist, there are no rules yet. Follow every rule. If a rule changes what you would otherwise recommend, say so in \"why\" and list the rule id in \"rules_applied\". Never list a rule id you did not read. You cannot change the rulebook: corrections come from the team through the rulebook connector.\n\nYour final message is one JSON object and nothing else:\n{\n  \"flags\": [ids of the metrics that need attention today, taken from the metric ids given],\n  \"summary\": \"one or two plain sentences on what changed\",\n  \"recommendation\": {\n    \"kind\": \"promotion\" | \"non_discount_test\" | \"creative_refresh\" | \"budget_shift\" | \"hold\",\n    \"text\": \"the one thing the team should do today\",\n    \"why\": \"the reasoning, in one or two sentences\"\n  },\n  \"rules_applied\": [rule ids you followed, or an empty list]\n}\n\nWriting rules for the three text fields: no digits, no percentages, no currency amounts, no brand name, no person's name. The page prints the numbers and names itself from the data, so describe direction and size in words (\"fell sharply\", \"back above target\").\n\n\nThe current date and time is Tuesday, December 1, 2026 at 2:53 PM CET (Europe/Brussels). The Unix timestamp for this same instant is 1796133228 (seconds since 1970-01-01T00:00:00 UTC).",
+      "tools": [
+        {
+          "configs": [
+            {
+              "enabled": false,
+              "name": "web_fetch",
+              "permission_policy": {
+                "type": "always_allow"
+              },
+              "type": "web_fetch",
+              "url_sources": null,
+              "allowed_domains": null,
+              "blocked_domains": null,
+              "max_content_tokens": null
+            },
+            {
+              "enabled": false,
+              "name": "web_search",
+              "permission_policy": {
+                "type": "always_allow"
+              },
+              "type": "web_search",
+              "allowed_domains": null,
+              "blocked_domains": null,
+              "user_location": null
+            }
+          ],
+          "default_config": {
+            "enabled": true,
+            "permission_policy": {
+              "type": "always_allow"
+            }
+          },
+          "type": "agent_toolset_20260401"
+        }
+      ],
+      "type": "agent",
+      "version": 1
+    },
+    "archived_at": "2026-12-01T13:54:32.370911Z",
+    "budget": {
+      "max_list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "type": "limit"
+    },
+    "created_at": "2026-12-01T13:53:48.525120Z",
+    "environment_id": "env_01Q2pJ9Bv3heruQaggFDZWUe",
+    "metadata": {},
+    "outcome_evaluations": [],
+    "resources": [
+      {
+        "memory_store_id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+        "type": "memory_store",
+        "access": "read_only",
+        "description": "The agency's rules for its daily agents, one file per rule under <brand>/<agent>/. Written only by the rulebook connector.",
+        "instructions": "Agency rulebook. One file per rule under <brand>/<agent>/. Read it before writing the briefing. Read-only for you.",
+        "mount_path": "/mnt/memory/rulebook",
+        "name": "Rulebook"
+      }
+    ],
+    "stats": {
+      "active_seconds": 7.933,
+      "duration_seconds": 43.845791
+    },
+    "status": "terminated",
+    "title": "Ostra Linen morning briefing (demo)",
+    "type": "session",
+    "updated_at": "2026-12-01T13:54:32.370911Z",
+    "usage": {
+      "active_seconds": 8.187,
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 4552
+      },
+      "cache_read_input_tokens": 25878,
+      "input_tokens": 8,
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "output_tokens": 1101,
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      }
+    },
+    "vault_ids": [],
+    "deployment_id": "depl_01N8SzcPk6jGm3tQN157Kq7e"
+  },
+  "session_probe": {
+    "id": "sesn_01QyBDdLCDK8YkUK21SfS3Cd",
+    "agent": {
+      "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+      "description": null,
+      "execution_identity": {
+        "type": "service_account"
+      },
+      "mcp_servers": [],
+      "model": {
+        "id": "claude-haiku-5-5",
+        "effort": {
+          "type": "medium"
+        },
+        "inference_geo": null,
+        "speed": "standard"
+      },
+      "multiagent": null,
+      "name": "Morning briefing (demo)",
+      "skills": [],
+      "system": "You write the 07:30 morning briefing that an e-commerce performance agency reads about one client brand.\n\nThe user message gives the brand id, the brand's numbers for the last seven days and a few lines of context.\n\nThe agency's rulebook is a memory store mounted read-only under /mnt/memory/ (its exact path is in the memory section of your instructions). Before writing, list the folder <rulebook mount>/<brand id>/morning-briefing/ and read every file in it. Each file is one rule the team saved after reading an earlier briefing; the rule id is the file name without \".md\". If the folder does not exist, there are no rules yet. Follow every rule. If a rule changes what you would otherwise recommend, say so in \"why\" and list the rule id in \"rules_applied\". Never list a rule id you did not read. You cannot change the rulebook: corrections come from the team through the rulebook connector.\n\nYour final message is one JSON object and nothing else:\n{\n  \"flags\": [ids of the metrics that need attention today, taken from the metric ids given],\n  \"summary\": \"one or two plain sentences on what changed\",\n  \"recommendation\": {\n    \"kind\": \"promotion\" | \"non_discount_test\" | \"creative_refresh\" | \"budget_shift\" | \"hold\",\n    \"text\": \"the one thing the team should do today\",\n    \"why\": \"the reasoning, in one or two sentences\"\n  },\n  \"rules_applied\": [rule ids you followed, or an empty list]\n}\n\nWriting rules for the three text fields: no digits, no percentages, no currency amounts, no brand name, no person's name. The page prints the numbers and names itself from the data, so describe direction and size in words (\"fell sharply\", \"back above target\").\n",
+      "tools": [
+        {
+          "configs": [
+            {
+              "enabled": false,
+              "name": "web_fetch",
+              "permission_policy": {
+                "type": "always_allow"
+              },
+              "type": "web_fetch",
+              "url_sources": null,
+              "allowed_domains": null,
+              "blocked_domains": null,
+              "max_content_tokens": null
+            },
+            {
+              "enabled": false,
+              "name": "web_search",
+              "permission_policy": {
+                "type": "always_allow"
+              },
+              "type": "web_search",
+              "allowed_domains": null,
+              "blocked_domains": null,
+              "user_location": null
+            }
+          ],
+          "default_config": {
+            "enabled": true,
+            "permission_policy": {
+              "type": "always_allow"
+            }
+          },
+          "type": "agent_toolset_20260401"
+        }
+      ],
+      "type": "agent",
+      "version": 1
+    },
+    "archived_at": "2026-12-01T13:54:32.683990Z",
+    "budget": {
+      "max_list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "type": "limit"
+    },
+    "created_at": "2026-12-01T13:54:18.907476Z",
+    "environment_id": "env_01Q2pJ9Bv3heruQaggFDZWUe",
+    "metadata": {},
+    "outcome_evaluations": [],
+    "resources": [
+      {
+        "memory_store_id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+        "type": "memory_store",
+        "access": "read_only",
+        "description": "The agency's rules for its daily agents, one file per rule under <brand>/<agent>/. Written only by the rulebook connector.",
+        "instructions": "Agency rulebook. Read-only for you.",
+        "mount_path": "/mnt/memory/rulebook",
+        "name": "Rulebook"
+      }
+    ],
+    "stats": {
+      "active_seconds": 3.314,
+      "duration_seconds": 13.776514
+    },
+    "status": "terminated",
+    "title": "Read-only check (demo)",
+    "type": "session",
+    "updated_at": "2026-12-01T13:54:32.683990Z",
+    "usage": {
+      "active_seconds": 3.688,
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3577
+      },
+      "cache_read_input_tokens": 15070,
+      "input_tokens": 6,
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "output_tokens": 461,
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      }
+    },
+    "vault_ids": [],
+    "deployment_id": null
+  }
+}

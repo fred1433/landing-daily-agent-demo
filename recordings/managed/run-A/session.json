@@ -1,0 +1,112 @@
+{
+  "id": "sesn_01PcPokSkGbHfMZ7sHBWbxyz",
+  "agent": {
+    "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+    "description": null,
+    "execution_identity": {
+      "type": "service_account"
+    },
+    "mcp_servers": [],
+    "model": {
+      "id": "claude-haiku-5-5",
+      "effort": {
+        "type": "medium"
+      },
+      "inference_geo": null,
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "Morning briefing (demo)",
+    "skills": [],
+    "system": "You write the 07:30 morning briefing that an e-commerce performance agency reads about one client brand.\n\nThe user message gives the brand id, the brand's numbers for the last seven days and a few lines of context.\n\nThe agency's rulebook is a memory store mounted read-only under /mnt/memory/ (its exact path is in the memory section of your instructions). Before writing, list the folder <rulebook mount>/<brand id>/morning-briefing/ and read every file in it. Each file is one rule the team saved after reading an earlier briefing; the rule id is the file name without \".md\". If the folder does not exist, there are no rules yet. Follow every rule. If a rule changes what you would otherwise recommend, say so in \"why\" and list the rule id in \"rules_applied\". Never list a rule id you did not read. You cannot change the rulebook: corrections come from the team through the rulebook connector.\n\nYour final message is one JSON object and nothing else:\n{\n  \"flags\": [ids of the metrics that need attention today, taken from the metric ids given],\n  \"summary\": \"one or two plain sentences on what changed\",\n  \"recommendation\": {\n    \"kind\": \"promotion\" | \"non_discount_test\" | \"creative_refresh\" | \"budget_shift\" | \"hold\",\n    \"text\": \"the one thing the team should do today\",\n    \"why\": \"the reasoning, in one or two sentences\"\n  },\n  \"rules_applied\": [rule ids you followed, or an empty list]\n}\n\nWriting rules for the three text fields: no digits, no percentages, no currency amounts, no brand name, no person's name. The page prints the numbers and names itself from the data, so describe direction and size in words (\"fell sharply\", \"back above target\").\n\n\nThe current date and time is Tuesday, December 1, 2026 at 2:52 PM CET (Europe/Brussels). The Unix timestamp for this same instant is 1796133167 (seconds since 1970-01-01T00:00:00 UTC).",
+    "tools": [
+      {
+        "configs": [
+          {
+            "enabled": false,
+            "name": "web_fetch",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "web_fetch",
+            "url_sources": null,
+            "allowed_domains": null,
+            "blocked_domains": null,
+            "max_content_tokens": null
+          },
+          {
+            "enabled": false,
+            "name": "web_search",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "web_search",
+            "allowed_domains": null,
+            "blocked_domains": null,
+            "user_location": null
+          }
+        ],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "budget": {
+    "max_list_cost": {
+      "amount": "1",
+      "currency": "USD"
+    },
+    "type": "limit"
+  },
+  "created_at": "2026-12-01T13:52:48.149958Z",
+  "environment_id": "env_01Q2pJ9Bv3heruQaggFDZWUe",
+  "metadata": {},
+  "outcome_evaluations": [],
+  "resources": [
+    {
+      "memory_store_id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+      "type": "memory_store",
+      "access": "read_only",
+      "description": "The agency's rules for its daily agents, one file per rule under <brand>/<agent>/. Written only by the rulebook connector.",
+      "instructions": "Agency rulebook. One file per rule under <brand>/<agent>/. Read it before writing the briefing. Read-only for you.",
+      "mount_path": "/mnt/memory/rulebook",
+      "name": "Rulebook"
+    }
+  ],
+  "stats": {
+    "active_seconds": 12.917,
+    "duration_seconds": 17.68411481
+  },
+  "status": "idle",
+  "title": "Ostra Linen morning briefing (demo)",
+  "type": "session",
+  "updated_at": "2026-12-01T13:53:01.714175Z",
+  "usage": {
+    "active_seconds": 13.232,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 10242
+    },
+    "cache_read_input_tokens": 19771,
+    "input_tokens": 8,
+    "list_cost": {
+      "amount": "0",
+      "currency": "USD"
+    },
+    "output_tokens": 1490,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "vault_ids": [],
+  "deployment_id": "depl_01N8SzcPk6jGm3tQN157Kq7e"
+}

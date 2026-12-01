@@ -1,0 +1,25 @@
+{
+  "rules_in_store_at_start": [
+    "rule-1037e6"
+  ],
+  "briefing": {
+    "flags": [
+      "mer",
+      "cac",
+      "abandoned_checkout_rpr",
+      "abandoned_checkout_conv"
+    ],
+    "summary": "Return on ad spend and acquisition cost both moved further from target as the December gifting peak began, and the abandoned checkout flow lost most of the ground it gained while the sitewide code ran. Welcome and post-purchase flows were essentially flat.",
+    "recommendation": {
+      "kind": "non_discount_test",
+      "text": "Set up a test on the abandoned checkout flow that leaves out any discount code, for example a gifting-focused reminder with delivery-timing reassurance, and compare its placed-order rate against the current flow.",
+      "why": "The drop in the abandoned checkout flow started when the sitewide code ended, and searches for discount codes have surged, so shoppers are looking for a price reason to return. Ostra Linen's rule is to test without a discount first and only then consider a promotion, so a non-discount variant comes before any code is reintroduced."
+    },
+    "rules_applied": [
+      "rule-1037e6"
+    ]
+  },
+  "validation_errors": [
+    "recommendation.why contains a name: Ostra Linen"
+  ]
+}

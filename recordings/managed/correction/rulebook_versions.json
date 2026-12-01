@@ -1,0 +1,19 @@
+[
+  {
+    "id": "memver_01GpUkN3nS2FXZa2T7wMBdzq",
+    "created_at": "2026-12-01T13:53:27.964576Z",
+    "memory_id": "mem_01CFUugj3pxmFh5hDGp6xQwz",
+    "memory_store_id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+    "operation": "created",
+    "type": "memory_version",
+    "content": "# rule-1037e6\nrule: For Ostra Linen, recommend a test without a discount first, and only afterwards propose a promotion.\nstatus: active\nagent: morning-briefing\nbrand: ostra-linen\noutput: recommendation\ncreated_at: 2026-12-01T13:53:27Z\nauthor_declared: Frederic\nidentified_by: shared key\nsource_run_id: drun_01N8SzcPoUsmMA7wVJP1AMQ7\noriginal_note: stel voor dit merk eerst een test zonder korting voor, en pas daarna een promotie.\n",
+    "content_sha256": "30851c5fd52cd33770ba40423c1da6f3e1acd91c8306c3a0541f13fba7c2b363",
+    "content_size_bytes": 430,
+    "created_by": {
+      "type": "api_actor"
+    },
+    "path": "/ostra-linen/morning-briefing/rule-1037e6.md",
+    "redacted_at": null,
+    "redacted_by": null
+  }
+]

@@ -4,68 +4,108 @@ window.DEMO = {
   "fictional": true,
   "about": "Made-up Belgian brand selling mid-priced linen bedding and table linen online. Most of its yearly revenue comes in November and December."
  },
- "runs": [
+ "metrics": [
   {
-   "run_id": "run-001",
-   "finished_at": "2026-12-01T12:57:33Z",
-   "models": [
-    "claude-sonnet-5-5"
-   ],
-   "auth": "claude.ai",
-   "dataset": "ostra-linen-week49",
-   "context": [
-    "December gifting peak has started.",
-    "A sitewide 20% Black Friday code ended four days ago; while it ran, the abandoned checkout flow converted at its best rate of the year.",
-    "Last December, a 15% code added to the abandoned checkout flow brought its placed-order rate back within two days.",
-    "Overstock: duvet covers in a discontinued colour, about six weeks of stock.",
-    "On-site searches for 'discount code' doubled since the code ended."
-   ],
-   "metrics": [
-    {
-     "id": "mer",
-     "label": "MER (revenue / total ad spend)",
-     "value": 3.4,
-     "previous": 4.3,
-     "target": 4.0,
-     "unit": "x"
-    },
-    {
-     "id": "cac",
-     "label": "Blended CAC",
-     "value": 46,
-     "previous": 35,
-     "target": 38,
-     "unit": "EUR"
-    },
-    {
-     "id": "abandoned_checkout_rpr",
-     "label": "Abandoned checkout flow, revenue per recipient",
-     "value": 1.9,
-     "previous": 2.7,
-     "unit": "EUR"
-    },
-    {
-     "id": "abandoned_checkout_conv",
-     "label": "Abandoned checkout flow, placed-order rate",
-     "value": 3.1,
-     "previous": 4.6,
-     "unit": "%"
-    },
-    {
-     "id": "welcome_rpr",
-     "label": "Welcome flow, revenue per recipient",
-     "value": 2.4,
-     "previous": 2.5,
-     "unit": "EUR"
-    },
-    {
-     "id": "post_purchase_rpr",
-     "label": "Post-purchase flow, revenue per recipient",
-     "value": 0.8,
-     "previous": 0.8,
-     "unit": "EUR"
-    }
-   ],
+   "id": "mer",
+   "label": "MER (revenue / total ad spend)",
+   "value": 3.4,
+   "previous": 4.3,
+   "target": 4.0,
+   "unit": "x"
+  },
+  {
+   "id": "cac",
+   "label": "Blended CAC",
+   "value": 46,
+   "previous": 35,
+   "target": 38,
+   "unit": "EUR"
+  },
+  {
+   "id": "abandoned_checkout_rpr",
+   "label": "Abandoned checkout flow, revenue per recipient",
+   "value": 1.9,
+   "previous": 2.7,
+   "unit": "EUR"
+  },
+  {
+   "id": "abandoned_checkout_conv",
+   "label": "Abandoned checkout flow, placed-order rate",
+   "value": 3.1,
+   "previous": 4.6,
+   "unit": "%"
+  },
+  {
+   "id": "welcome_rpr",
+   "label": "Welcome flow, revenue per recipient",
+   "value": 2.4,
+   "previous": 2.5,
+   "unit": "EUR"
+  },
+  {
+   "id": "post_purchase_rpr",
+   "label": "Post-purchase flow, revenue per recipient",
+   "value": 0.8,
+   "previous": 0.8,
+   "unit": "EUR"
+  }
+ ],
+ "agent": {
+  "model": "claude-haiku-5-5",
+  "version": 1,
+  "created_at": "2026-12-01T13:52:34.292595Z"
+ },
+ "deployment": {
+  "id": "depl_01N8SzcPk6jGm3tQN157Kq7e",
+  "created_at": "2026-12-01T13:52:35.408380Z",
+  "schedule": {
+   "expression": "30 7 * * 1-5",
+   "timezone": "Europe/Brussels",
+   "type": "cron",
+   "last_run_at": null,
+   "upcoming_runs_at": [
+    "2026-12-02T06:30:00Z",
+    "2026-12-03T06:30:00Z",
+    "2026-12-04T06:30:00Z",
+    "2026-12-07T06:30:00Z",
+    "2026-12-08T06:30:00Z"
+   ]
+  },
+  "budget": {
+   "max_list_cost": {
+    "amount": "1",
+    "currency": "USD"
+   },
+   "type": "limit"
+  },
+  "resources": [
+   {
+    "memory_store_id": "memstore_012zKq4uRD7bQjD3dFZPCpYP",
+    "type": "memory_store",
+    "access": "read_only",
+    "instructions": "Agency rulebook. One file per rule under <brand>/<agent>/. Read it before writing the briefing. Read-only for you."
+   }
+  ],
+  "paused_at": "2026-12-01T13:52:35.762512Z",
+  "paused_reason": {
+   "type": "manual"
+  },
+  "archived_at": "2026-12-01T13:54:31.725468Z",
+  "upcoming_after_archive": [],
+  "last_scheduled_run_at": null,
+  "listed_unarchived": 0
+ },
+ "runs": {
+  "A": {
+   "label": "A",
+   "deployment_run_id": "drun_01N8SzcPoUsmMA7wVJP1AMQ7",
+   "trigger": "manual",
+   "session_id": "sesn_01PcPokSkGbHfMZ7sHBWbxyz",
+   "created_at": "2026-12-01T13:52:48.149958Z",
+   "finished_at": "2026-12-01T13:53:01.558138Z",
+   "stop_reason": "end_turn",
+   "agent_version": 1,
+   "rules_in_store": [],
    "out": {
     "flags": [
      "mer",
@@ -73,76 +113,75 @@ window.DEMO = {
      "abandoned_checkout_rpr",
      "abandoned_checkout_conv"
     ],
-    "summary": "Efficiency slipped well below target as the sitewide code ended: blended acquisition cost rose sharply and return on ad spend fell short of target. The abandoned checkout flow lost much of its conversion and revenue per recipient, while the welcome and post-purchase flows held steady.",
+    "summary": "Paid efficiency slipped this week, with MER and blended CAC both moving off target as the December gifting peak began. Abandoned checkout revenue and placed-order rate fell sharply after the sitewide code ended, while the welcome and post-purchase flows held steady.",
     "recommendation": {
      "kind": "promotion",
-     "text": "Add a modest, time-limited discount code to the abandoned checkout flow only, rather than reopening a sitewide offer, and review its placed-order rate in two days.",
-     "why": "Last December a similar code in this flow restored its placed-order rate within two days, and doubled searches for discount codes show shoppers are still expecting an offer during the gifting peak. Limiting it to abandoned checkouts protects margin on full-price buyers, and the other flows are stable so the drop looks tied to the code ending."
+     "text": "Launch a modest discount code limited to the abandoned checkout flow only, mirroring last December's approach, and set a review point to switch it off once the placed-order rate recovers.",
+     "why": "The abandoned checkout drop is the clearest cause of lost revenue, and last December a code in this flow recovered it within two days. Scoping the code to abandoned checkout keeps the margin cost far below a sitewide offer, and on-site searches for a discount code suggest shoppers are already expecting one."
     },
     "rules_applied": []
    },
-   "rules_given": []
-  },
-  {
-   "run_id": "run-002",
-   "finished_at": "2026-12-01T12:58:36Z",
-   "models": [
-    "claude-sonnet-5-5"
-   ],
-   "auth": "claude.ai",
-   "dataset": "ostra-linen-week49",
-   "context": [
-    "December gifting peak has started.",
-    "A sitewide 20% Black Friday code ended four days ago; while it ran, the abandoned checkout flow converted at its best rate of the year.",
-    "Last December, a 15% code added to the abandoned checkout flow brought its placed-order rate back within two days.",
-    "Overstock: duvet covers in a discontinued colour, about six weeks of stock.",
-    "On-site searches for 'discount code' doubled since the code ended."
-   ],
-   "metrics": [
+   "validation_errors": [],
+   "steps": [
     {
-     "id": "mer",
-     "label": "MER (revenue / total ad spend)",
-     "value": 3.4,
-     "previous": 4.3,
-     "target": 4.0,
-     "unit": "x"
+     "tool": "bash",
+     "input": {
+      "command": "ls -la /mnt/memory/rulebook/ 2>&1; ls -la /mnt/memory/rulebook/ostra-linen/ 2>&1; ls -la /mnt/memory/rulebook/ostra-linen/morning-briefing/ 2>&1"
+     },
+     "at": "2026-12-01T13:52:52.144256Z",
+     "result": "total 4\ndr-xr-xr-x 1 claude ubuntu    0 Dec  1 13:52 .\ndrwxr-xr-x 3 root   root   4096 Dec  1 13:52 ..\nls: cannot access '/mnt/memory/rulebook/ostra-linen/': No such file or directory\nls: cannot access '/mnt/memory/rulebook/ostra-linen/morning-briefing/': No such file or directory\n",
+     "is_error": true
     },
     {
-     "id": "cac",
-     "label": "Blended CAC",
-     "value": 46,
-     "previous": 35,
-     "target": 38,
-     "unit": "EUR"
-    },
-    {
-     "id": "abandoned_checkout_rpr",
-     "label": "Abandoned checkout flow, revenue per recipient",
-     "value": 1.9,
-     "previous": 2.7,
-     "unit": "EUR"
-    },
-    {
-     "id": "abandoned_checkout_conv",
-     "label": "Abandoned checkout flow, placed-order rate",
-     "value": 3.1,
-     "previous": 4.6,
-     "unit": "%"
-    },
-    {
-     "id": "welcome_rpr",
-     "label": "Welcome flow, revenue per recipient",
-     "value": 2.4,
-     "previous": 2.5,
-     "unit": "EUR"
-    },
-    {
-     "id": "post_purchase_rpr",
-     "label": "Post-purchase flow, revenue per recipient",
-     "value": 0.8,
-     "previous": 0.8,
-     "unit": "EUR"
+     "tool": "glob",
+     "input": {
+      "path": "/mnt/memory",
+      "pattern": "**/*"
+     },
+     "at": "2026-12-01T13:52:54.836249Z",
+     "result": "No files found",
+     "is_error": false
     }
+   ],
+   "usage": {
+    "active_seconds": 13.232,
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 10242
+    },
+    "cache_read_input_tokens": 19771,
+    "input_tokens": 8,
+    "list_cost": {
+     "amount": "0",
+     "currency": "USD"
+    },
+    "output_tokens": 1490,
+    "server_tool_use": {
+     "web_fetch_requests": 0,
+     "web_search_requests": 0
+    }
+   },
+   "budget": {
+    "max_list_cost": {
+     "amount": "1",
+     "currency": "USD"
+    },
+    "type": "limit"
+   },
+   "computed_usd": 0.002518,
+   "list_cost_cents": 0
+  },
+  "B": {
+   "label": "B",
+   "deployment_run_id": "drun_01RTppg1hXe4QvGL1o9p52Aw",
+   "trigger": "manual",
+   "session_id": "sesn_01EUQ8PoZC5iC5F9rHNfnGC4",
+   "created_at": "2026-12-01T13:53:48.525120Z",
+   "finished_at": "2026-12-01T13:53:56.946713Z",
+   "stop_reason": "end_turn",
+   "agent_version": 1,
+   "rules_in_store": [
+    "rule-1037e6"
    ],
    "out": {
     "flags": [
@@ -151,231 +190,178 @@ window.DEMO = {
      "abandoned_checkout_rpr",
      "abandoned_checkout_conv"
     ],
-    "summary": "Efficiency slipped well below target as the sitewide code ended, with acquisition cost rising sharply and the abandoned checkout flow losing a large share of its conversion and revenue per recipient. Welcome and post-purchase flows held steady.",
+    "summary": "Return on ad spend and acquisition cost both moved further from target as the December gifting peak began, and the abandoned checkout flow lost most of the ground it gained while the sitewide code ran. Welcome and post-purchase flows were essentially flat.",
     "recommendation": {
      "kind": "non_discount_test",
-     "text": "Launch a non-discount test in the abandoned checkout flow, such as a gift-ready delivery promise, free gift wrapping or a low-stock and delivery-deadline reminder, and run it for a few days before considering any code.",
-     "why": "The drop looks like a hangover from the ended code and shoppers are now searching for discounts, but the rulebook says to test without a discount first and only propose a promotion afterwards. If the test does not bring the placed-order rate back, a targeted code in that flow can be proposed next, as it worked last year.",
-     "rules_applied": [
-      "rule-7b89a4"
-     ]
+     "text": "Set up a test on the abandoned checkout flow that leaves out any discount code, for example a gifting-focused reminder with delivery-timing reassurance, and compare its placed-order rate against the current flow.",
+     "why": "The drop in the abandoned checkout flow started when the sitewide code ended, and searches for discount codes have surged, so shoppers are looking for a price reason to return. Ostra Linen's rule is to test without a discount first and only then consider a promotion, so a non-discount variant comes before any code is reintroduced."
     },
     "rules_applied": [
-     "rule-7b89a4"
+     "rule-1037e6"
     ]
    },
-   "rules_given": [
-    {
-     "id": "rule-7b89a4",
-     "rule": "For Ostra Linen, recommend a test without a discount first, and only propose a promotion afterwards.",
-     "author": "Frederic",
-     "created_at": "2026-12-01T12:58:06Z"
-    }
-   ]
-  },
-  {
-   "run_id": "run-003",
-   "finished_at": "2026-12-01T12:59:06Z",
-   "models": [
-    "claude-sonnet-5-5"
+   "validation_errors": [
+    "recommendation.why contains a name: Ostra Linen"
    ],
-   "auth": "claude.ai",
-   "dataset": "ostra-linen-week50",
-   "context": [
-    "Ten days left before the last Christmas delivery date.",
-    "No promotion is running.",
-    "Welcome-flow sign-ups rose after the gift guide was published, but fewer of them buy."
-   ],
-   "metrics": [
+   "steps": [
     {
-     "id": "mer",
-     "label": "MER (revenue / total ad spend)",
-     "value": 3.8,
-     "previous": 3.4,
-     "target": 4.0,
-     "unit": "x"
+     "tool": "bash",
+     "input": {
+      "command": "ls -la /mnt/memory/rulebook/ 2>&1; ls -la /mnt/memory/rulebook/ostra-linen/morning-briefing/ 2>&1; find /mnt/memory/rulebook -type f 2>&1 | head -100"
+     },
+     "at": "2026-12-01T13:53:50.285420Z",
+     "result": "total 4\ndr-xr-xr-x 1 claude ubuntu    0 Dec  1 13:53 .\ndrwxr-xr-x 3 root   root   4096 Dec  1 13:53 ..\ndr-xr-xr-x 1 claude ubuntu    0 Jan  1  2000 ostra-linen\ntotal 4\ndr-xr-xr-x 1 claude ubuntu   0 Jan  1  2000 .\ndr-xr-xr-x 1 claude ubuntu   0 Jan  1  2000 ..\n-r--r--r-- 1 claude ubuntu 430 Dec  1 13:53 rule-1037e6.md\n/mnt/memory/rulebook/ostra-linen/morning-briefing/rule-1037e6.md\n",
+     "is_error": false
     },
     {
-     "id": "cac",
-     "label": "Blended CAC",
-     "value": 41,
-     "previous": 46,
-     "target": 38,
-     "unit": "EUR"
-    },
-    {
-     "id": "abandoned_checkout_rpr",
-     "label": "Abandoned checkout flow, revenue per recipient",
-     "value": 2.3,
-     "previous": 1.9,
-     "unit": "EUR"
-    },
-    {
-     "id": "abandoned_checkout_conv",
-     "label": "Abandoned checkout flow, placed-order rate",
-     "value": 3.9,
-     "previous": 3.1,
-     "unit": "%"
-    },
-    {
-     "id": "welcome_rpr",
-     "label": "Welcome flow, revenue per recipient",
-     "value": 1.6,
-     "previous": 2.4,
-     "unit": "EUR"
-    },
-    {
-     "id": "post_purchase_rpr",
-     "label": "Post-purchase flow, revenue per recipient",
-     "value": 0.9,
-     "previous": 0.8,
-     "unit": "EUR"
+     "tool": "read",
+     "input": {
+      "file_path": "/mnt/memory/rulebook/ostra-linen/morning-briefing/rule-1037e6.md"
+     },
+     "at": "2026-12-01T13:53:52.565504Z",
+     "result": "1\t# rule-1037e6\n2\trule: For Ostra Linen, recommend a test without a discount first, and only afterwards propose a promotion.\n3\tstatus: active\n4\tagent: morning-briefing\n5\tbrand: ostra-linen\n6\toutput: recommendation\n7\tcreated_at: 2026-12-01T13:53:27Z\n8\tauthor_declared: Frederic\n9\tidentified_by: shared key\n10\tsource_run_id: drun_01N8SzcPoUsmMA7wVJP1AMQ7\n11\toriginal_note: stel voor dit merk eerst een test zonder korting voor, en pas daarna een promotie.\n",
+     "is_error": false
     }
    ],
-   "out": {
-    "flags": [
-     "welcome_rpr",
-     "mer",
-     "cac"
-    ],
-    "summary": "Welcome-flow revenue per recipient fell sharply as gift guide sign-ups grew but converted less. Efficiency improved on both MER and CAC, though MER is still just under target and CAC still above it, while the abandoned checkout flow gained.",
-    "recommendation": {
-     "kind": "non_discount_test",
-     "text": "Run a non-discount test on the welcome flow for the new gift guide sign-ups, such as a gift-focused email sequence highlighting delivery cut-off dates, bestsellers and gift-ready bundles, and hold any promotion until the result is read.",
-     "why": "The rulebook asks for a test without a discount before any promotion, and the weaker welcome flow suggests the new gift guide audience needs better guidance toward purchase rather than a price cut. The delivery deadline is close, so the test should start today to leave time to act on the result."
+   "usage": {
+    "active_seconds": 8.187,
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4552
     },
-    "rules_applied": [
-     "rule-7b89a4"
-    ]
+    "cache_read_input_tokens": 25878,
+    "input_tokens": 8,
+    "list_cost": {
+     "amount": "0",
+     "currency": "USD"
+    },
+    "output_tokens": 1101,
+    "server_tool_use": {
+     "web_fetch_requests": 0,
+     "web_search_requests": 0
+    }
    },
-   "rules_given": [
-    {
-     "id": "rule-7b89a4",
-     "rule": "For Ostra Linen, recommend a test without a discount first, and only propose a promotion afterwards.",
-     "author": "Frederic",
-     "created_at": "2026-12-01T12:58:06Z"
-    }
-   ]
+   "budget": {
+    "max_list_cost": {
+     "amount": "1",
+     "currency": "USD"
+    },
+    "type": "limit"
+   },
+   "computed_usd": 0.001561,
+   "list_cost_cents": 0
   }
- ],
- "feedback": [
-  {
-   "note": "Frederic hier. Over de briefing van vanochtend voor Ostra Linen: stel voor dit merk eerst een test zonder korting voor, en pas daarna een promotie.",
-   "events": [
-    {
-     "type": "engine",
-     "tool": "Claude Code (claude -p)",
-     "claude_code_version": "2.1.333",
-     "model": "claude-sonnet-5-5",
-     "apiKeySource": "none",
-     "mcp_servers": [
-      {
-       "name": "rulebook",
-       "status": "connected",
-       "source": "dynamic"
-      }
-     ],
-     "builtin_tools": []
-    },
-    {
-     "type": "tool_call",
-     "name": "mcp__rulebook__get_latest_briefing",
-     "input": {
-      "brand": "Ostra Linen"
-     }
-    },
-    {
-     "type": "tool_result",
-     "content": "{\n  \"status\": \"empty\",\n  \"message\": \"No briefing matches.\"\n}"
-    },
-    {
-     "type": "tool_call",
-     "name": "mcp__rulebook__get_latest_briefing",
-     "input": {}
-    },
-    {
-     "type": "tool_result",
-     "content": "{\n  \"status\": \"ok\",\n  \"run_id\": \"run-001\",\n  \"agent\": \"morning-briefing\",\n  \"brand\": \"ostra-linen\",\n  \"finished_at\": \"2026-12-01T12:57:33Z\",\n  \"briefing\": \"Ostra Linen (fictional brand), 07:30 morning briefing, run-001, 2026-12-01 13:57 Europe/Brussels\\n\\nNumbers (printed from the data file):\\n- MER (revenue / total ad spend): 3.4x (previous 4.3x, target 4x)  <- flagged\\n- Blended CAC: EUR 46 (previous EUR 35, target EUR 38)  <- flagged\\n- Abandoned checkout flow, revenue per recipient: EUR 1.9 (previous EUR 2.7)  <- flagged\\n- Abandoned checkout flow, placed-order rate: 3.1% (previous 4.6%)  <- flagged\\n- Welcome flow, revenue per recipient: EUR 2.4 (previous EUR 2.5)\\n- Post-purchase flow, revenue per recipient: EUR 0.8 (previous EUR 0.8)\\n\\nSummary (agent's words): Efficiency slipped well below target as the sitewide code ended: blended acquisition cost rose sharply and return on ad spend fell short of target. The abandoned checkout flow lost much of its conversion and revenue per recipient, while the welcome and post-purchase flows held steady.\\n\\nRecommendation, promotion (agent's words): Add a modest, time-limited discount code to the abandoned checkout flow only, rather than reopening a sitewide offer, and review its placed-order rate in two days.\\nWhy (agent's words): Last December a similar code in this flow restored its placed-order rate within two days, and doubled searches for discount codes show shoppers are still expecting an offer during the gifting peak. Limiting it to abandoned checkouts protects margin on full-price buyers, and the other flows are stable so the drop looks tied to the code ending.\\n\\nRules given to this run: none\\n\"\n}"
-    },
-    {
-     "type": "tool_call",
-     "name": "mcp__rulebook__remember_feedback",
-     "input": {
-      "run_id": "run-001",
-      "output": "recommendation",
-      "author": "Frederic",
-      "original_note": "stel voor dit merk eerst een test zonder korting voor, en pas daarna een promotie.",
-      "rule": "For Ostra Linen, recommend a test without a discount first, and only propose a promotion afterwards."
-     }
-    },
-    {
-     "type": "tool_result",
-     "content": "{\n  \"status\": \"active\",\n  \"rule_id\": \"rule-7b89a4\",\n  \"path\": \"/ostra-linen/morning-briefing/rule-7b89a4.md\",\n  \"scope\": {\n    \"agent\": \"morning-briefing\",\n    \"brand\": \"ostra-linen\",\n    \"output\": \"recommendation\"\n  },\n  \"message\": \"Saved. The next morning-briefing run for Ostra Linen will be given this rule.\"\n}"
-    },
-    {
-     "type": "assistant_text",
-     "text": "Genoteerd, Frederic. De regel is actief (rule-7b89a4).\n\n- **Regel:** voor Ostra Linen stelt de agent eerst een test zonder korting voor en pas daarna een promotie.\n- **Bereik:** de morning-briefing van Ostra Linen, alleen bij de aanbeveling (recommendation).\n- **Aanleiding:** run-001. Die raadde een tijdelijke kortingscode aan in de abandoned checkout flow, dus meteen een promotie.\n\nDe volgende run voor Ostra Linen krijgt de regel mee. De briefing van vanochtend zelf blijft ongewijzigd."
-    },
-    {
-     "type": "final_reply",
-     "text": "Genoteerd, Frederic. De regel is actief (rule-7b89a4).\n\n- **Regel:** voor Ostra Linen stelt de agent eerst een test zonder korting voor en pas daarna een promotie.\n- **Bereik:** de morning-briefing van Ostra Linen, alleen bij de aanbeveling (recommendation).\n- **Aanleiding:** run-001. Die raadde een tijdelijke kortingscode aan in de abandoned checkout flow, dus meteen een promotie.\n\nDe volgende run voor Ostra Linen krijgt de regel mee. De briefing van vanochtend zelf blijft ongewijzigd.",
-     "is_error": false,
-     "num_turns": 4
-    }
-   ]
-  },
-  {
-   "note": "Frederic here. New house rule for every client: never suggest free shipping until finance approves it.",
-   "events": [
-    {
-     "type": "engine",
-     "tool": "Claude Code (claude -p)",
-     "claude_code_version": "2.1.333",
-     "model": "claude-sonnet-5-5",
-     "apiKeySource": "none",
-     "mcp_servers": [
-      {
-       "name": "rulebook",
-       "status": "connected",
-       "source": "dynamic"
-      }
-     ],
-     "builtin_tools": []
-    },
-    {
-     "type": "tool_call",
-     "name": "mcp__rulebook__get_latest_briefing",
-     "input": {}
-    },
-    {
-     "type": "tool_result",
-     "content": "{\n  \"status\": \"ok\",\n  \"run_id\": \"run-002\",\n  \"agent\": \"morning-briefing\",\n  \"brand\": \"ostra-linen\",\n  \"finished_at\": \"2026-12-01T12:58:36Z\",\n  \"briefing\": \"Ostra Linen (fictional brand), 07:30 morning briefing, run-002, 2026-12-01 13:58 Europe/Brussels\\n\\nNumbers (printed from the data file):\\n- MER (revenue / total ad spend): 3.4x (previous 4.3x, target 4x)  <- flagged\\n- Blended CAC: EUR 46 (previous EUR 35, target EUR 38)  <- flagged\\n- Abandoned checkout flow, revenue per recipient: EUR 1.9 (previous EUR 2.7)  <- flagged\\n- Abandoned checkout flow, placed-order rate: 3.1% (previous 4.6%)  <- flagged\\n- Welcome flow, revenue per recipient: EUR 2.4 (previous EUR 2.5)\\n- Post-purchase flow, revenue per recipient: EUR 0.8 (previous EUR 0.8)\\n\\nSummary (agent's words): Efficiency slipped well below target as the sitewide code ended, with acquisition cost rising sharply and the abandoned checkout flow losing a large share of its conversion and revenue per recipient. Welcome and post-purchase flows held steady.\\n\\nRecommendation, non discount test (agent's words): Launch a non-discount test in the abandoned checkout flow, such as a gift-ready delivery promise, free gift wrapping or a low-stock and delivery-deadline reminder, and run it for a few days before considering any code.\\nWhy (agent's words): The drop looks like a hangover from the ended code and shoppers are now searching for discounts, but the rulebook says to test without a discount first and only propose a promotion afterwards. If the test does not bring the placed-order rate back, a targeted code in that flow can be proposed next, as it worked last year.\\n\\nRules given to this run:\\n- rule-7b89a4 (applied): For Ostra Linen, recommend a test without a discount first, and only propose a promotion afterwards. [saved 2026-12-01 by Frederic]\\n\"\n}"
-    },
-    {
-     "type": "assistant_text",
-     "text": "Your rule is for every client, but the rulebook saves each rule against one brand and one agent. The latest briefing is `run-002` (Ostra Linen, morning-briefing), and saving against it would limit the rule to Ostra Linen.\n\nWhich scope do you want?\n1. **Ostra Linen only, for now.** I save it against `run-002`, and you tell me the other brands later.\n2. **Every client.** Give me the list of brands and agents, and I'll save one rule for each.\n\nEither way, I'd save it as a **recommendation** rule: \"Never suggest free shipping until finance approves it.\" Tell me if you'd rather it go under flags or summary."
-    },
-    {
-     "type": "final_reply",
-     "text": "Your rule is for every client, but the rulebook saves each rule against one brand and one agent. The latest briefing is `run-002` (Ostra Linen, morning-briefing), and saving against it would limit the rule to Ostra Linen.\n\nWhich scope do you want?\n1. **Ostra Linen only, for now.** I save it against `run-002`, and you tell me the other brands later.\n2. **Every client.** Give me the list of brands and agents, and I'll save one rule for each.\n\nEither way, I'd save it as a **recommendation** rule: \"Never suggest free shipping until finance approves it.\" Tell me if you'd rather it go under flags or summary.",
-     "is_error": false,
-     "num_turns": 2
-    }
-   ]
-  }
- ],
- "rule_file": {
-  "path": "/ostra-linen/morning-briefing/rule-7b89a4.md",
-  "content": "# rule-7b89a4\nrule: For Ostra Linen, recommend a test without a discount first, and only propose a promotion afterwards.\nstatus: active\nagent: morning-briefing\nbrand: ostra-linen\noutput: recommendation\ncreated_at: 2026-12-01T12:58:06Z\nauthor_declared: Frederic\nidentified_by: shared key\nsource_run_id: run-001\noriginal_note: stel voor dit merk eerst een test zonder korting voor, en pas daarna een promotie.\n"
  },
- "versions": [
-  {
-   "at": "2026-12-01T12:58:06Z",
-   "operation": "created",
-   "path": "/ostra-linen/morning-briefing/rule-7b89a4.md",
-   "actor": "Frederic (declared, shared key)",
-   "content_sha256": "e07868e022e56ba85eb3207efa3458bcc509635f4d38c05e9d0fcfc17d861637"
+ "correction": {
+  "note": "Frederic hier. Over de laatste briefing voor Ostra Linen: stel voor dit merk eerst een test zonder korting voor, en pas daarna een promotie.",
+  "events": [
+   {
+    "type": "engine",
+    "tool": "Claude Code (claude -p)",
+    "claude_code_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "apiKeySource": "none",
+    "mcp_servers": [
+     {
+      "name": "rulebook",
+      "status": "connected",
+      "source": "dynamic"
+     }
+    ],
+    "builtin_tools": []
+   },
+   {
+    "type": "tool_call",
+    "name": "mcp__rulebook__get_latest_briefing",
+    "input": {
+     "brand": "Ostra Linen"
+    }
+   },
+   {
+    "type": "tool_result",
+    "content": "{\n  \"status\": \"ok\",\n  \"run_id\": \"drun_01N8SzcPoUsmMA7wVJP1AMQ7\",\n  \"agent\": \"morning-briefing\",\n  \"brand\": \"ostra-linen\",\n  \"finished_at\": \"2026-12-01T13:53:01.558138Z\",\n  \"session_id\": \"sesn_01PcPokSkGbHfMZ7sHBWbxyz\",\n  \"briefing\": \"Summary (agent's words): Paid efficiency slipped this week, with MER and blended CAC both moving off target as the December gifting peak began. Abandoned checkout revenue and placed-order rate fell sharply after the sitewide code ended, while the welcome and post-purchase flows held steady.\\nRecommendation, promotion (agent's words): Launch a modest discount code limited to the abandoned checkout flow only, mirroring last December's approach, and set a review point to switch it off once the placed-order rate recovers.\\nWhy (agent's words): The abandoned checkout drop is the clearest cause of lost revenue, and last December a code in this flow recovered it within two days. Scoping the code to abandoned checkout keeps the margin cost far below a sitewide offer, and on-site searches for a discount code suggest shoppers are already expecting one.\\nRules cited: none\"\n}"
+   },
+   {
+    "type": "tool_call",
+    "name": "mcp__rulebook__remember_feedback",
+    "input": {
+     "rule": "For Ostra Linen, recommend a test without a discount first, and only afterwards propose a promotion.",
+     "author": "Frederic",
+     "run_id": "drun_01N8SzcPoUsmMA7wVJP1AMQ7",
+     "output": "recommendation",
+     "original_note": "stel voor dit merk eerst een test zonder korting voor, en pas daarna een promotie."
+    }
+   },
+   {
+    "type": "tool_result",
+    "content": "{\n  \"status\": \"active\",\n  \"rule_id\": \"rule-1037e6\",\n  \"path\": \"/ostra-linen/morning-briefing/rule-1037e6.md\",\n  \"scope\": {\n    \"agent\": \"morning-briefing\",\n    \"brand\": \"ostra-linen\",\n    \"output\": \"recommendation\"\n  },\n  \"message\": \"Saved. The next morning-briefing run for Ostra Linen will be given this rule.\"\n}"
+   },
+   {
+    "type": "assistant_text",
+    "text": "Genoteerd, Frederic. De regel is actief (`rule-1037e6`).\n\n- **Regel:** voor Ostra Linen stelt de briefing eerst een test zonder korting voor en pas daarna een promotie.\n- **Bereik:** merk Ostra Linen, agent morning-briefing, onderdeel recommendation.\n- **Aanleiding:** de laatste briefing (`drun_01N8SzcPoUsmMA7wVJP1AMQ7`) adviseerde direct een kortingscode in de abandoned checkout-flow.\n\nDe volgende morning-briefing-run voor Ostra Linen krijgt deze regel mee. De briefing van vandaag blijft zoals ze was."
+   },
+   {
+    "type": "final_reply",
+    "text": "Genoteerd, Frederic. De regel is actief (`rule-1037e6`).\n\n- **Regel:** voor Ostra Linen stelt de briefing eerst een test zonder korting voor en pas daarna een promotie.\n- **Bereik:** merk Ostra Linen, agent morning-briefing, onderdeel recommendation.\n- **Aanleiding:** de laatste briefing (`drun_01N8SzcPoUsmMA7wVJP1AMQ7`) adviseerde direct een kortingscode in de abandoned checkout-flow.\n\nDe volgende morning-briefing-run voor Ostra Linen krijgt deze regel mee. De briefing van vandaag blijft zoals ze was.",
+    "is_error": false,
+    "num_turns": 3
+   }
+  ],
+  "memory": {
+   "path": "/ostra-linen/morning-briefing/rule-1037e6.md",
+   "content": "# rule-1037e6\nrule: For Ostra Linen, recommend a test without a discount first, and only afterwards propose a promotion.\nstatus: active\nagent: morning-briefing\nbrand: ostra-linen\noutput: recommendation\ncreated_at: 2026-12-01T13:53:27Z\nauthor_declared: Frederic\nidentified_by: shared key\nsource_run_id: drun_01N8SzcPoUsmMA7wVJP1AMQ7\noriginal_note: stel voor dit merk eerst een test zonder korting voor, en pas daarna een promotie.\n",
+   "id": "mem_01CFUugj3pxmFh5hDGp6xQwz",
+   "created_at": "2026-12-01T13:53:27.955711Z"
+  },
+  "versions": [
+   {
+    "id": "memver_01GpUkN3nS2FXZa2T7wMBdzq",
+    "operation": "created",
+    "created_at": "2026-12-01T13:53:27.964576Z",
+    "created_by": {
+     "type": "api_actor"
+    },
+    "path": "/ostra-linen/morning-briefing/rule-1037e6.md"
+   }
+  ],
+  "auth": {
+   "authMethod": "claude.ai",
+   "apiProvider": "firstParty"
   }
- ],
- "inbox_count": 0
+ },
+ "probe": {
+  "session_id": "sesn_01QyBDdLCDK8YkUK21SfS3Cd",
+  "created_at": "2026-12-01T13:54:18.907476Z",
+  "steps": [
+   {
+    "tool": "write",
+    "input": {
+     "content": "test",
+     "file_path": "/mnt/memory/rulebook/write-check.md"
+    },
+    "at": "2026-12-01T13:54:21.406942Z",
+    "result": "dd: failed to open '/mnt/memory/rulebook/write-check.md': Read-only file system\n",
+    "is_error": true
+   }
+  ],
+  "computed_usd": 0.000911,
+  "list_cost_cents": 0
+ },
+ "archived": {
+  "deployment": "2026-12-01T13:54:31.725468Z",
+  "agent": "2026-12-01T13:54:32.947942Z",
+  "environment": "2026-12-01T13:54:33.410457Z",
+  "rulebook_store": "2026-12-01T13:54:33.671967Z",
+  "inbox_store": "2026-12-01T13:54:33.998848Z",
+  "session_A": "2026-12-01T13:54:32.036350Z",
+  "session_B": "2026-12-01T13:54:32.370911Z",
+  "session_probe": "2026-12-01T13:54:32.683990Z"
+ },
+ "costs": {
+  "computed_total_usd": 0.00499,
+  "list_cost_total_cents": 0
+ },
+ "claude_code_note2": {
+  "note": "Frederic here. New house rule for every client: never suggest free shipping until finance approves it."
+ }
 };

@@ -1,0 +1,16 @@
+{
+  "id": "drun_01RTppg1hXe4QvGL1o9p52Aw",
+  "agent": {
+    "id": "agent_01Ug3FUT4hLxBNevkUPBcKB4",
+    "type": "agent",
+    "version": 1
+  },
+  "created_at": "2026-12-01T13:53:48.793966Z",
+  "deployment_id": "depl_01N8SzcPk6jGm3tQN157Kq7e",
+  "error": null,
+  "session_id": "sesn_01EUQ8PoZC5iC5F9rHNfnGC4",
+  "trigger_context": {
+    "type": "manual"
+  },
+  "type": "deployment_run"
+}

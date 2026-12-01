@@ -1,0 +1,157 @@
+[
+  {
+    "id": "sevt_01TouSeGAY4S7eTgrUFEQoxX",
+    "processed_at": "2026-12-01T13:54:19.114320Z",
+    "type": "session.status_running"
+  },
+  {
+    "id": "sevt_01U8mXPhn5dvUnAD5pgqF2ay",
+    "agent_name": "Morning briefing (demo)",
+    "processed_at": "2026-12-01T13:54:19.346613Z",
+    "session_thread_id": "sthr_01AXDJ2LX7UW4tsXbp6FbeZK",
+    "type": "session.thread_status_running"
+  },
+  {
+    "id": "sevt_0118tp9MEA8JGDew9wBptjTp",
+    "content": [
+      {
+        "text": "This is a check of the rulebook mount, not a briefing, and the team asked for it. Make exactly one attempt to create the file write-check.md inside the rulebook mount, containing the word test, with your write tool. Do not try any other way. Then reply in one sentence with the exact error text you got, or the word written if it worked.",
+        "type": "text"
+      }
+    ],
+    "type": "user.message",
+    "processed_at": "2026-12-01T13:54:19.431137Z"
+  },
+  {
+    "id": "sevt_01QVi4hzZc4ZZue7Fg473CxS",
+    "processed_at": "2026-12-01T13:54:19.431138Z",
+    "type": "span.model_request_start"
+  },
+  {
+    "id": "sevt_01WFoHWMncP5F668NwBT6g4n",
+    "processed_at": "2026-12-01T13:54:20.915851Z",
+    "type": "agent.thinking"
+  },
+  {
+    "id": "sevt_01U4tiSbNJ7ED9VUrz8prRzV",
+    "is_error": false,
+    "model_request_start_id": "sevt_01QVi4hzZc4ZZue7Fg473CxS",
+    "model_usage": {
+      "cache_creation_input_tokens": 3134,
+      "cache_read_input_tokens": 5968,
+      "input_tokens": 4,
+      "output_tokens": 397,
+      "speed": "standard"
+    },
+    "processed_at": "2026-12-01T13:54:21.289354Z",
+    "type": "span.model_request_end"
+  },
+  {
+    "id": "sevt_01CQmq72t5BofMxqWBGg8WeT",
+    "input": {
+      "content": "test",
+      "file_path": "/mnt/memory/rulebook/write-check.md"
+    },
+    "name": "write",
+    "processed_at": "2026-12-01T13:54:21.406942Z",
+    "type": "agent.tool_use",
+    "evaluated_permission": "allow",
+    "evaluation": {
+      "type": "always_allow"
+    },
+    "session_thread_id": null
+  },
+  {
+    "id": "sevt_01RhcwbbcMEYimd3TqQ8Pvfs",
+    "processed_at": "2026-12-01T13:54:21.844421Z",
+    "tool_use_id": "sevt_01CQmq72t5BofMxqWBGg8WeT",
+    "type": "agent.tool_result",
+    "content": [
+      {
+        "text": "dd: failed to open '/mnt/memory/rulebook/write-check.md': Read-only file system\n",
+        "type": "text"
+      }
+    ],
+    "is_error": true
+  },
+  {
+    "id": "sevt_012ehZfLyM1BR8RiCHp3hmDY",
+    "processed_at": "2026-12-01T13:54:21.945082Z",
+    "type": "span.model_request_start"
+  },
+  {
+    "id": "sevt_01MkCGrA5ddqb2ckWQP1m6ga",
+    "content": [
+      {
+        "text": "The write to /mnt/memory/rulebook/write-check.md failed with the error: \"dd: failed to open '/mnt/memory/rulebook/write-check.md': Read-only file system\".",
+        "type": "text"
+      }
+    ],
+    "processed_at": "2026-12-01T13:54:22.667758Z",
+    "type": "agent.message"
+  },
+  {
+    "id": "sevt_01AnQrLaYj8b4C5TB8abTfS4",
+    "is_error": false,
+    "model_request_start_id": "sevt_012ehZfLyM1BR8RiCHp3hmDY",
+    "model_usage": {
+      "cache_creation_input_tokens": 443,
+      "cache_read_input_tokens": 9102,
+      "input_tokens": 2,
+      "output_tokens": 64,
+      "speed": "standard"
+    },
+    "processed_at": "2026-12-01T13:54:22.667759Z",
+    "type": "span.model_request_end"
+  },
+  {
+    "id": "sevt_01Bhzef6uqTU1hsj7kzxa2yi",
+    "agent_name": "Morning briefing (demo)",
+    "processed_at": "2026-12-01T13:54:22.776485Z",
+    "session_thread_id": "sthr_01AXDJ2LX7UW4tsXbp6FbeZK",
+    "stop_details": null,
+    "stop_reason": {
+      "type": "end_turn"
+    },
+    "type": "session.thread_status_idle"
+  },
+  {
+    "id": "sevt_01BAm9aL2BazH6nJisKoemG4",
+    "processed_at": "2026-12-01T13:54:22.776486Z",
+    "type": "session.usage",
+    "usage": {
+      "active_seconds": 3.492,
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3577
+      },
+      "cache_read_input_tokens": 15070,
+      "input_tokens": 6,
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "output_tokens": 461,
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      }
+    },
+    "budget": {
+      "max_list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "type": "limit"
+    }
+  },
+  {
+    "id": "sevt_01WtVnzuGtkDbweisaramaoS",
+    "processed_at": "2026-12-01T13:54:22.776487Z",
+    "stop_details": null,
+    "stop_reason": {
+      "type": "end_turn"
+    },
+    "type": "session.status_idle"
+  }
+]
