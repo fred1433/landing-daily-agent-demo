@@ -1,0 +1,36 @@
+[
+  {
+    "type": "engine",
+    "tool": "Claude Code (claude -p)",
+    "claude_code_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "apiKeySource": "none",
+    "mcp_servers": [
+      {
+        "name": "rulebook",
+        "status": "connected",
+        "source": "dynamic"
+      }
+    ],
+    "builtin_tools": []
+  },
+  {
+    "type": "tool_call",
+    "name": "mcp__rulebook__get_latest_briefing",
+    "input": {}
+  },
+  {
+    "type": "tool_result",
+    "content": "{\n  \"status\": \"ok\",\n  \"run_id\": \"run-002\",\n  \"agent\": \"morning-briefing\",\n  \"brand\": \"ostra-linen\",\n  \"finished_at\": \"2026-12-01T12:58:36Z\",\n  \"briefing\": \"Ostra Linen (fictional brand), 07:30 morning briefing, run-002, 2026-12-01 13:58 Europe/Brussels\\n\\nNumbers (printed from the data file):\\n- MER (revenue / total ad spend): 3.4x (previous 4.3x, target 4x)  <- flagged\\n- Blended CAC: EUR 46 (previous EUR 35, target EUR 38)  <- flagged\\n- Abandoned checkout flow, revenue per recipient: EUR 1.9 (previous EUR 2.7)  <- flagged\\n- Abandoned checkout flow, placed-order rate: 3.1% (previous 4.6%)  <- flagged\\n- Welcome flow, revenue per recipient: EUR 2.4 (previous EUR 2.5)\\n- Post-purchase flow, revenue per recipient: EUR 0.8 (previous EUR 0.8)\\n\\nSummary (agent's words): Efficiency slipped well below target as the sitewide code ended, with acquisition cost rising sharply and the abandoned checkout flow losing a large share of its conversion and revenue per recipient. Welcome and post-purchase flows held steady.\\n\\nRecommendation, non discount test (agent's words): Launch a non-discount test in the abandoned checkout flow, such as a gift-ready delivery promise, free gift wrapping or a low-stock and delivery-deadline reminder, and run it for a few days before considering any code.\\nWhy (agent's words): The drop looks like a hangover from the ended code and shoppers are now searching for discounts, but the rulebook says to test without a discount first and only propose a promotion afterwards. If the test does not bring the placed-order rate back, a targeted code in that flow can be proposed next, as it worked last year.\\n\\nRules given to this run:\\n- rule-7b89a4 (applied): For Ostra Linen, recommend a test without a discount first, and only propose a promotion afterwards. [saved 2026-12-01 by Frederic]\\n\"\n}"
+  },
+  {
+    "type": "assistant_text",
+    "text": "Your rule is for every client, but the rulebook saves each rule against one brand and one agent. The latest briefing is `run-002` (Ostra Linen, morning-briefing), and saving against it would limit the rule to Ostra Linen.\n\nWhich scope do you want?\n1. **Ostra Linen only, for now.** I save it against `run-002`, and you tell me the other brands later.\n2. **Every client.** Give me the list of brands and agents, and I'll save one rule for each.\n\nEither way, I'd save it as a **recommendation** rule: \"Never suggest free shipping until finance approves it.\" Tell me if you'd rather it go under flags or summary."
+  },
+  {
+    "type": "final_reply",
+    "text": "Your rule is for every client, but the rulebook saves each rule against one brand and one agent. The latest briefing is `run-002` (Ostra Linen, morning-briefing), and saving against it would limit the rule to Ostra Linen.\n\nWhich scope do you want?\n1. **Ostra Linen only, for now.** I save it against `run-002`, and you tell me the other brands later.\n2. **Every client.** Give me the list of brands and agents, and I'll save one rule for each.\n\nEither way, I'd save it as a **recommendation** rule: \"Never suggest free shipping until finance approves it.\" Tell me if you'd rather it go under flags or summary.",
+    "is_error": false,
+    "num_turns": 2
+  }
+]
