@@ -29,7 +29,7 @@
     "--output-format",
     "json",
     "--system-prompt-file",
-    "/Users/frederic/ProjetsDev/landing-daily-agent-demo/agent/system_prompt.md"
+    "agent/system_prompt.md"
   ],
   "rules_given": [
     "rule-7b89a4"

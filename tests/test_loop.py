@@ -146,7 +146,7 @@ def test_e_deployment_mounts_rulebook_read_only():
 def test_duplicate_is_not_saved_twice(state):
     book = Rulebook(state)
     a = book.remember_feedback(RULE, "Frederic", run_id="run-001", output="recommendation")
-    b = book.remember_feedback("  for this brand -- recommend a NON-discount test before suggesting a promotion ", "David",
+    b = book.remember_feedback("  for this brand -- recommend a NON-discount test before suggesting a promotion ", "Sam",
                                run_id="run-001", output="recommendation")
     assert b["status"] == "duplicate" and b["rule_id"] == a["rule_id"]
     assert len(book.show_rules()["active"]) == 1
@@ -155,7 +155,7 @@ def test_duplicate_is_not_saved_twice(state):
 
 @pytest.mark.parametrize("kw,msg", [
     ({"run_id": "run-999", "output": "recommendation"}, "unknown run_id"),
-    ({"brand": "kalani", "agent": "morning-briefing", "output": "recommendation"}, "unknown brand"),
+    ({"brand": "no-such-brand", "agent": "morning-briefing", "output": "recommendation"}, "unknown brand"),
     ({"brand": "ostra-linen", "agent": "seo-agent", "output": "recommendation"}, "unknown agent"),
     ({"run_id": "run-001", "output": "subject-lines"}, "unknown output"),
 ])
@@ -348,3 +348,11 @@ def test_managed_backend_requests():
     assert headers["Anthropic-beta"] == "agent-memory-2026-07-22"
     assert "managed-agents" not in headers["Anthropic-beta"]
     assert json.loads(body) == {"path": "/ostra-linen/morning-briefing/rule-1.md", "content": "# rule-1\n"}
+
+
+def test_brand_display_name_accepted(state):
+    # recorded in feedback-1: Claude first asked for brand="Ostra Linen", which found nothing at the time
+    book = Rulebook(state)
+    assert book.latest_briefing(brand="Ostra Linen")["run_id"] == "run-001"
+    res = book.remember_feedback(RULE, "Frederic", brand="ostra linen", agent="morning-briefing", output="recommendation")
+    assert res["status"] == "active" and res["scope"]["brand"] == "ostra-linen"

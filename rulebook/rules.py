@@ -82,6 +82,15 @@ class Rulebook:
         self.auth_mode = auth_mode
         self.brands = load_brands()
 
+    def brand_id(self, brand: str | None) -> str | None:
+        """Accept the id ("ostra-linen") or the display name ("Ostra Linen")."""
+        if not brand:
+            return brand
+        for bid, b in self.brands.items():
+            if brand.strip().lower() in (bid, b["name"].lower()):
+                return bid
+        return brand.strip()
+
     # ---------- runs ----------
     def run_meta(self, run_id: str) -> dict:
         f = self.runs_dir / run_id / "meta.json"
@@ -90,6 +99,7 @@ class Rulebook:
         return json.loads(f.read_text(encoding="utf-8"))
 
     def latest_briefing(self, agent: str | None = None, brand: str | None = None) -> dict:
+        brand = self.brand_id(brand)
         if not self.runs_dir.is_dir():
             return {"status": "empty", "message": "No briefing has run yet."}
         metas = []
@@ -113,6 +123,7 @@ class Rulebook:
 
     # ---------- rules ----------
     def show_rules(self, brand: str | None = None, include_pending: bool = True) -> dict:
+        brand = self.brand_id(brand)
         prefix = f"/{brand}/" if brand else "/"
         active = [parse_rule(m["content"]) for m in self.active.list(prefix)]
         pending = [parse_rule(m["content"]) for m in self.inbox.list("/")] if include_pending else []
@@ -124,6 +135,7 @@ class Rulebook:
                           brand: str | None = None, agent: str | None = None, output: str | None = None,
                           original_note: str | None = None, pending_rule_id: str | None = None) -> dict:
         rule = (rule or "").strip()
+        brand = self.brand_id(brand)
         author = (author or "").strip()
         if not rule:
             raise ScopeError("rule is empty: write the preference as one sentence")

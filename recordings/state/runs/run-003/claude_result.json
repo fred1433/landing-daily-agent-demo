@@ -1,0 +1,26 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "{\"flags\":[\"welcome_rpr\",\"mer\",\"cac\"],\"summary\":\"Welcome-flow revenue per recipient fell sharply as gift guide sign-ups grew but converted less. Efficiency improved on both MER and CAC, though MER is still just under target and CAC still above it, while the abandoned checkout flow gained.\",\"recommendation\":{\"kind\":\"non_discount_test\",\"text\":\"Run a non-discount test on the welcome flow for the new gift guide sign-ups, such as a gift-focused email sequence highlighting delivery cut-off dates, bestsellers and gift-ready bundles, and hold any promotion until the result is read.\",\"why\":\"The rulebook asks for a test without a discount before any promotion, and the weaker welcome flow suggests the new gift guide audience needs better guidance toward purchase rather than a price cut. The delivery deadline is close, so the test should start today to leave time to act on the result.\"},\"rules_applied\":[\"rule-7b89a4\"]}",
+  "duration_ms": 3440,
+  "num_turns": 1,
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 325,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1504,
+      "webSearchRequests": 0,
+      "costUSD": 0.00927,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1504,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

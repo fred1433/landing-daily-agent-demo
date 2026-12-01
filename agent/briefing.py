@@ -173,7 +173,7 @@ def main(argv=None):
         "engine": "Claude Code `claude -p`, signed in with a Claude subscription (not Managed Agents)",
         "auth": auth, "anthropic_api_key_in_child_env": "ANTHROPIC_API_KEY" in env,
         "models": sorted((res.get("modelUsage") or {}).keys()),
-        "command": cmd, "rules_given": [r["id"] for r in rules],
+        "command": [c.replace(str(ROOT) + "/", "") for c in cmd], "rules_given": [r["id"] for r in rules],
     }
     errors: list[str] = []
     out = None
