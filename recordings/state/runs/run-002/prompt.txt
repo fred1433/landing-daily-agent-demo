@@ -1,0 +1,22 @@
+Brand: Ostra Linen (Made-up Belgian brand selling mid-priced linen bedding and table linen online. Most of its yearly revenue comes in November and December.)
+Period: Last 7 days (fictional data)
+
+Context:
+- December gifting peak has started.
+- A sitewide 20% Black Friday code ended four days ago; while it ran, the abandoned checkout flow converted at its best rate of the year.
+- Last December, a 15% code added to the abandoned checkout flow brought its placed-order rate back within two days.
+- Overstock: duvet covers in a discontinued colour, about six weeks of stock.
+- On-site searches for 'discount code' doubled since the code ended.
+
+Metrics (id | label | this week | previous week | target):
+- mer | MER (revenue / total ad spend) | 3.4x | 4.3x | 4x
+- cac | Blended CAC | EUR 46 | EUR 35 | EUR 38
+- abandoned_checkout_rpr | Abandoned checkout flow, revenue per recipient | EUR 1.9 | EUR 2.7 | -
+- abandoned_checkout_conv | Abandoned checkout flow, placed-order rate | 3.1% | 4.6% | -
+- welcome_rpr | Welcome flow, revenue per recipient | EUR 2.4 | EUR 2.5 | -
+- post_purchase_rpr | Post-purchase flow, revenue per recipient | EUR 0.8 | EUR 0.8 | -
+
+Rulebook for this brand and this briefing (read-only):
+- rule-7b89a4 [applies to: recommendation] For Ostra Linen, recommend a test without a discount first, and only propose a promotion afterwards.
+
+Write today's briefing as the JSON object described in your instructions.

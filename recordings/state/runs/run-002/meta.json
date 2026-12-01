@@ -1,0 +1,39 @@
+{
+  "run_id": "run-002",
+  "agent": "morning-briefing",
+  "brand": "ostra-linen",
+  "dataset": "ostra-linen-week49",
+  "started_at": "2026-12-01T12:58:31Z",
+  "finished_at": "2026-12-01T12:58:36Z",
+  "engine": "Claude Code `claude -p`, signed in with a Claude subscription (not Managed Agents)",
+  "auth": {
+    "authMethod": "claude.ai",
+    "apiProvider": "firstParty",
+    "loggedIn": true
+  },
+  "anthropic_api_key_in_child_env": false,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "sonnet",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "",
+    "--no-session-persistence",
+    "--output-format",
+    "json",
+    "--system-prompt-file",
+    "/Users/frederic/ProjetsDev/landing-daily-agent-demo/agent/system_prompt.md"
+  ],
+  "rules_given": [
+    "rule-7b89a4"
+  ],
+  "status": "ok",
+  "validation_errors": []
+}

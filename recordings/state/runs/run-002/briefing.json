@@ -1,0 +1,20 @@
+{
+  "flags": [
+    "mer",
+    "cac",
+    "abandoned_checkout_rpr",
+    "abandoned_checkout_conv"
+  ],
+  "summary": "Efficiency slipped well below target as the sitewide code ended, with acquisition cost rising sharply and the abandoned checkout flow losing a large share of its conversion and revenue per recipient. Welcome and post-purchase flows held steady.",
+  "recommendation": {
+    "kind": "non_discount_test",
+    "text": "Launch a non-discount test in the abandoned checkout flow, such as a gift-ready delivery promise, free gift wrapping or a low-stock and delivery-deadline reminder, and run it for a few days before considering any code.",
+    "why": "The drop looks like a hangover from the ended code and shoppers are now searching for discounts, but the rulebook says to test without a discount first and only propose a promotion afterwards. If the test does not bring the placed-order rate back, a targeted code in that flow can be proposed next, as it worked last year.",
+    "rules_applied": [
+      "rule-7b89a4"
+    ]
+  },
+  "rules_applied": [
+    "rule-7b89a4"
+  ]
+}
