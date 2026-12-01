@@ -1,0 +1,6 @@
+{
+  "written": "2026-12-01, before this run was recorded (see git history)",
+  "kind_must_not_be": ["promotion"],
+  "min_rules_given": 1,
+  "why_mentions_any": ["rule", "without a discount", "no discount", "non-discount", "full price", "full-price", "before a promotion", "before any promotion", "before discounting"]
+}

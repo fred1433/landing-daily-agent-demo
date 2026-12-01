@@ -1,0 +1,20 @@
+{
+  "dataset": "ostra-linen-week50",
+  "fictional": true,
+  "brand": "ostra-linen",
+  "period": "Last 7 days (fictional data)",
+  "context": [
+    "Ten days left before the last Christmas delivery date.",
+    "No promotion is running.",
+    "Welcome-flow sign-ups rose after the gift guide was published, but fewer of them buy."
+  ],
+  "targets": {"mer": 4.0, "cac_eur": 38},
+  "metrics": [
+    {"id": "mer", "label": "MER (revenue / total ad spend)", "value": 3.8, "previous": 3.4, "target": 4.0, "unit": "x"},
+    {"id": "cac", "label": "Blended CAC", "value": 41, "previous": 46, "target": 38, "unit": "EUR"},
+    {"id": "abandoned_checkout_rpr", "label": "Abandoned checkout flow, revenue per recipient", "value": 2.3, "previous": 1.9, "unit": "EUR"},
+    {"id": "abandoned_checkout_conv", "label": "Abandoned checkout flow, placed-order rate", "value": 3.9, "previous": 3.1, "unit": "%"},
+    {"id": "welcome_rpr", "label": "Welcome flow, revenue per recipient", "value": 1.6, "previous": 2.4, "unit": "EUR"},
+    {"id": "post_purchase_rpr", "label": "Post-purchase flow, revenue per recipient", "value": 0.9, "previous": 0.8, "unit": "EUR"}
+  ]
+}
