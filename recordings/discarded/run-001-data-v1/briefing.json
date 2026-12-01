@@ -1,0 +1,15 @@
+{
+  "flags": [
+    "mer",
+    "cac",
+    "abandoned_checkout_rpr",
+    "abandoned_checkout_conv"
+  ],
+  "summary": "Efficiency slipped well below target after the sitewide code ended, with acquisition cost rising sharply and the abandoned checkout flow converting noticeably worse. Welcome and post-purchase flows held steady.",
+  "recommendation": {
+    "kind": "non_discount_test",
+    "text": "Run a non-discount test in the abandoned checkout flow today, such as a gifting-focused message with delivery-by-Christmas assurance, free gift wrapping or a small sample, and keep the sitewide offer off.",
+    "why": "Shoppers are searching for a discount code after being trained by the recent sale, which likely explains the weaker checkout conversion, but a new promotion would deepen that habit at the start of the premium gifting peak. Testing value and reassurance levers protects margin and shows whether conversion recovers without a markdown."
+  },
+  "rules_applied": []
+}
